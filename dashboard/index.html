@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weekly Wellness — Samsung Health</title>
+  <meta name="description" content="Weekly wellness dashboard for Samsung Health — personalized health insights, activity charts, and coaching." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & Foundations ─────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      /* Samsung One UI–inspired palette */
+      --bg:            #f4f6f8;
+      --surface:       #ffffff;
+      --surface-alt:   #f0f4f7;
+      --text-primary:  #1a1d23;
+      --text-secondary:#5e6572;
+      --text-muted:    #8f96a3;
+
+      /* Accent colors — soft wellness tones */
+      --teal:          #2ec4b6;
+      --teal-light:    #d0f5ef;
+      --teal-glow:     rgba(46, 196, 182, .12);
+      --indigo:        #5c6bc0;
+      --indigo-light:  #e0e3f8;
+      --indigo-glow:   rgba(92, 107, 192, .12);
+      --coral:         #ef6c57;
+      --coral-light:   #fde4df;
+      --coral-glow:    rgba(239, 108, 87, .12);
+      --amber:         #f5a623;
+      --amber-light:   #fef3da;
+      --green:         #43b581;
+      --green-light:   #d4f0e2;
+
+      /* Layout */
+      --radius:        16px;
+      --radius-sm:     12px;
+      --shadow-sm:     0 1px 3px rgba(0,0,0,.04), 0 1px 2px rgba(0,0,0,.06);
+      --shadow-md:     0 4px 14px rgba(0,0,0,.06), 0 1px 4px rgba(0,0,0,.04);
+      --shadow-lg:     0 8px 28px rgba(0,0,0,.08);
+      --transition:    .25s cubic-bezier(.4,0,.2,1);
+    }
+
+    html {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      color: var(--text-primary);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      min-height: 100vh;
+      padding-bottom: 80px;
+    }
+
+    /* ── Shell / Container ───────────────────────────────────── */
+    .shell {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    @media (min-width: 768px) {
+      .shell { max-width: 760px; }
+    }
+
+    /* ── Header ──────────────────────────────────────────────── */
+    .header {
+      padding: 48px 0 8px;
+      text-align: center;
+    }
+    .header__brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 12px;
+    }
+    .header__brand svg { width: 16px; height: 16px; }
+    .header__greeting {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+    .header__week {
+      font-size: .88rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    /* ── Section Titles ──────────────────────────────────────── */
+    .section-label {
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin: 36px 0 14px;
+    }
+
+    /* ── Stat Tiles ──────────────────────────────────────────── */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .stat-tile {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px 16px 18px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+    .stat-tile::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      border-radius: var(--radius) var(--radius) 0 0;
+    }
+    .stat-tile:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+    .stat-tile--teal::before  { background: var(--teal);  }
+    .stat-tile--indigo::before{ background: var(--indigo); }
+    .stat-tile--coral::before { background: var(--coral);  }
+
+    .stat-tile__icon {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+    .stat-tile--teal .stat-tile__icon  { background: var(--teal-glow);  color: var(--teal);  }
+    .stat-tile--indigo .stat-tile__icon{ background: var(--indigo-glow); color: var(--indigo); }
+    .stat-tile--coral .stat-tile__icon { background: var(--coral-glow);  color: var(--coral);  }
+
+    .stat-tile__icon svg { width: 18px; height: 18px; }
+
+    .stat-tile__value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 2px;
+    }
+    .stat-tile--teal .stat-tile__value  { color: var(--teal);  }
+    .stat-tile--indigo .stat-tile__value{ color: var(--indigo); }
+    .stat-tile--coral .stat-tile__value { color: var(--coral);  }
+
+    .stat-tile__label {
+      font-size: .68rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    /* ── Chart Cards ─────────────────────────────────────────── */
+    .chart-grid {
+      display: grid;
+      gap: 14px;
+    }
+    @media (min-width: 768px) {
+      .chart-grid { grid-template-columns: 1fr 1fr; }
+      .chart-grid .chart-card:last-child { grid-column: span 2; }
+    }
+
+    .chart-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px 18px 16px;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow var(--transition);
+    }
+    .chart-card:hover { box-shadow: var(--shadow-md); }
+
+    .chart-card__header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .chart-card__dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .chart-card__title {
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .chart-card__subtitle {
+      margin-left: auto;
+      font-size: .68rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .chart-card__body {
+      width: 100%;
+      position: relative;
+    }
+    .chart-card__body img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: var(--radius-sm);
+    }
+
+    /* SVG inline charts */
+    .chart-card__body svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Placeholder when no image */
+    .chart-placeholder {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: var(--surface-alt);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: .78rem;
+      font-weight: 500;
+    }
+
+    /* ── Benchmark Section ───────────────────────────────────── */
+    .benchmark-grid {
+      display: grid;
+      gap: 14px;
+    }
+    @media (min-width: 768px) {
+      .benchmark-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    .benchmark-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 22px 20px 20px;
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    .benchmark-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .benchmark-card__label {
+      font-size: .72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .benchmark-card__numbers {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .benchmark-card__actual {
+      font-size: 1.6rem;
+      font-weight: 800;
+    }
+    .benchmark-card__divider {
+      color: var(--text-muted);
+      font-size: .85rem;
+      font-weight: 500;
+    }
+    .benchmark-card__target {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .benchmark-bar {
+      height: 8px;
+      border-radius: 4px;
+      background: var(--surface-alt);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .benchmark-bar__fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width .8s cubic-bezier(.4,0,.2,1);
+      position: relative;
+    }
+    .benchmark-bar__fill::after {
+      content: '';
+      position: absolute;
+      right: 0; top: -3px; bottom: -3px;
+      width: 3px;
+      border-radius: 2px;
+      background: inherit;
+      filter: brightness(.85);
+    }
+
+    .benchmark-card__status {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: .72rem;
+      font-weight: 600;
+    }
+    .benchmark-card__status svg { width: 14px; height: 14px; }
+
+    .benchmark-card__source {
+      font-size: .65rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+      font-style: italic;
+    }
+
+    /* ── Coaching Cards ──────────────────────────────────────── */
+    .coaching-stack {
+      display: grid;
+      gap: 12px;
+    }
+
+    .coaching-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      transition: transform var(--transition), box-shadow var(--transition);
+      border-left: 3px solid transparent;
+    }
+    .coaching-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+    .coaching-card:nth-child(1) { border-left-color: var(--teal); }
+    .coaching-card:nth-child(2) { border-left-color: var(--coral); }
+    .coaching-card:nth-child(3) { border-left-color: var(--indigo); }
+
+    .coaching-card__icon {
+      flex-shrink: 0;
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .coaching-card:nth-child(1) .coaching-card__icon { background: var(--teal-glow);  color: var(--teal);  }
+    .coaching-card:nth-child(2) .coaching-card__icon { background: var(--coral-glow);  color: var(--coral);  }
+    .coaching-card:nth-child(3) .coaching-card__icon { background: var(--indigo-glow); color: var(--indigo); }
+    .coaching-card__icon svg { width: 18px; height: 18px; }
+
+    .coaching-card__text {
+      flex: 1;
+      min-width: 0;
+    }
+    .coaching-card__message {
+      font-size: .88rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      line-height: 1.55;
+      margin-bottom: 6px;
+    }
+    .coaching-card__basis {
+      font-size: .7rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .coaching-card__basis svg { width: 12px; height: 12px; opacity: .6; }
+
+    /* ── Footer ──────────────────────────────────────────────── */
+    .footer {
+      text-align: center;
+      padding: 48px 0 24px;
+      font-size: .68rem;
+      color: var(--text-muted);
+    }
+
+    /* ── Loading state ───────────────────────────────────────── */
+    .loading-screen {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      z-index: 1000;
+      transition: opacity .4s ease;
+    }
+    .loading-screen.hide { opacity: 0; pointer-events: none; }
+
+    .loading-ring {
+      width: 36px; height: 36px;
+      border: 3px solid var(--teal-light);
+      border-top-color: var(--teal);
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .loading-text {
+      font-size: .78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* ── Entrance animations ─────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in {
+      opacity: 0;
+      animation: fadeUp .5s cubic-bezier(.4,0,.2,1) forwards;
+    }
+
+    /* ── Error state ─────────────────────────────────────────── */
+    .error-msg {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--coral);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Loading indicator -->
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loading-ring"></div>
+    <div class="loading-text">Loading wellness data…</div>
+  </div>
+
+  <!-- Main content (hidden until data loads) -->
+  <main class="shell" id="app" style="display:none;" role="main"></main>
+
+  <script>
+    (() => {
+      'use strict';
+
+      /* ─── Helpers ───────────────────────────────────────── */
+
+      /** Format a date string into readable range text */
+      function formatWeekRange(weekOfStr, dailyData) {
+        const months = ['January','February','March','April','May','June',
+                        'July','August','September','October','November','December'];
+        if (dailyData && dailyData.length >= 7) {
+          const first = new Date(dailyData[0].date + 'T00:00:00');
+          const last  = new Date(dailyData[6].date + 'T00:00:00');
+          const m1 = months[first.getMonth()], d1 = first.getDate();
+          const m2 = months[last.getMonth()],  d2 = last.getDate();
+          const y  = last.getFullYear();
+          if (m1 === m2) return `Week of ${m1} ${d1}–${d2}, ${y}`;
+          return `Week of ${m1} ${d1} – ${m2} ${d2}, ${y}`;
+        }
+        const d = new Date(weekOfStr + 'T00:00:00');
+        return `Week of ${months[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`;
+      }
+
+      function fmtNum(n, decimals = 0) {
+        if (n == null) return '—';
+        return Number(n).toLocaleString('en-US', {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals
+        });
+      }
+
+      /** Compute average stress from daily data */
+      function avgStress(dailyData) {
+        if (!dailyData || !dailyData.length) return 0;
+        const sum = dailyData.reduce((s, d) => s + (d.stress_score || 0), 0);
+        return Math.round(sum / dailyData.length);
+      }
+
+      /* ─── SVG Inline Chart Builders ─────────────────────── */
+
+      function buildStepsLineChart(dailyData) {
+        const W = 360, H = 160, padL = 10, padR = 10, padT = 20, padB = 30;
+        const vals = dailyData.map(d => d.steps);
+        const mn = Math.min(...vals) * 0.9, mx = Math.max(...vals) * 1.05;
+        const xStep = (W - padL - padR) / (vals.length - 1);
+        const yScale = v => padT + (1 - (v - mn) / (mx - mn)) * (H - padT - padB);
+
+        const pts = vals.map((v, i) => [padL + i * xStep, yScale(v)]);
+        const linePath = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+        const areaPath = linePath + ` L${pts[pts.length - 1][0].toFixed(1)},${H - padB} L${pts[0][0].toFixed(1)},${H - padB} Z`;
+
+        const labels = dailyData.map((d, i) =>
+          `<text x="${(padL + i * xStep).toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="#8f96a3" font-size="10" font-family="Inter, sans-serif">${d.day.slice(0, 3)}</text>`
+        ).join('');
+
+        const dots = pts.map((p, i) => `
+          <circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4" fill="#2ec4b6" stroke="#fff" stroke-width="2"/>
+          <title>${dailyData[i].day}: ${fmtNum(vals[i])} steps</title>
+        `).join('');
+
+        return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Daily steps line chart">
+          <defs>
+            <linearGradient id="stepsGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2ec4b6" stop-opacity=".25"/>
+              <stop offset="100%" stop-color="#2ec4b6" stop-opacity=".02"/>
+            </linearGradient>
+          </defs>
+          <path d="${areaPath}" fill="url(#stepsGrad)"/>
+          <path d="${linePath}" fill="none" stroke="#2ec4b6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          ${dots}
+          ${labels}
+        </svg>`;
+      }
+
+      function buildSleepBarChart(dailyData) {
+        const W = 360, H = 160, padL = 10, padR = 10, padT = 12, padB = 30;
+        const vals = dailyData.map(d => d.sleep_hours);
+        const mx = Math.max(...vals) * 1.15;
+        const n = vals.length;
+        const barW = (W - padL - padR) / n * 0.55;
+        const gap  = (W - padL - padR) / n;
+
+        const bars = vals.map((v, i) => {
+          const x = padL + i * gap + (gap - barW) / 2;
+          const bH = (v / mx) * (H - padT - padB);
+          const y = H - padB - bH;
+          return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${bH.toFixed(1)}" rx="5" fill="#5c6bc0" opacity=".82">
+            <title>${dailyData[i].day}: ${v} hrs</title>
+          </rect>
+          <text x="${(x + barW / 2).toFixed(1)}" y="${(y - 5).toFixed(1)}" text-anchor="middle" fill="#5c6bc0" font-size="9.5" font-weight="600" font-family="Inter, sans-serif">${v}</text>`;
+        }).join('');
+
+        const labels = dailyData.map((d, i) =>
+          `<text x="${(padL + i * gap + gap / 2).toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="#8f96a3" font-size="10" font-family="Inter, sans-serif">${d.day.slice(0, 3)}</text>`
+        ).join('');
+
+        return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Daily sleep bar chart">
+          ${bars}
+          ${labels}
+        </svg>`;
+      }
+
+      function buildStressLineChart(dailyData) {
+        const W = 360, H = 160, padL = 10, padR = 10, padT = 20, padB = 30;
+        const vals = dailyData.map(d => d.stress_score);
+        const mn = Math.min(...vals) * 0.85, mx = Math.max(...vals) * 1.1;
+        const xStep = (W - padL - padR) / (vals.length - 1);
+        const yScale = v => padT + (1 - (v - mn) / (mx - mn)) * (H - padT - padB);
+
+        const pts = vals.map((v, i) => [padL + i * xStep, yScale(v)]);
+        const linePath = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
+        const areaPath = linePath + ` L${pts[pts.length - 1][0].toFixed(1)},${H - padB} L${pts[0][0].toFixed(1)},${H - padB} Z`;
+
+        const labels = dailyData.map((d, i) =>
+          `<text x="${(padL + i * xStep).toFixed(1)}" y="${H - 8}" text-anchor="middle" fill="#8f96a3" font-size="10" font-family="Inter, sans-serif">${d.day.slice(0, 3)}</text>`
+        ).join('');
+
+        const dots = pts.map((p, i) => `
+          <circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4" fill="#ef6c57" stroke="#fff" stroke-width="2"/>
+          <title>${dailyData[i].day}: stress ${vals[i]}</title>
+        `).join('');
+
+        return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Daily stress line chart">
+          <defs>
+            <linearGradient id="stressGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ef6c57" stop-opacity=".2"/>
+              <stop offset="100%" stop-color="#ef6c57" stop-opacity=".02"/>
+            </linearGradient>
+          </defs>
+          <path d="${areaPath}" fill="url(#stressGrad)"/>
+          <path d="${linePath}" fill="none" stroke="#ef6c57" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          ${dots}
+          ${labels}
+        </svg>`;
+      }
+
+      /* ─── Chart Image with Fallback ─────────────────────── */
+
+      function chartImgOrSVG(imgSrc, svgBuilder, dailyData) {
+        // We'll try the image; if it fails, show inline SVG chart
+        const imgId = 'img_' + Math.random().toString(36).slice(2, 8);
+        const svgId = 'svg_' + imgId;
+        const svgMarkup = svgBuilder(dailyData);
+        return `
+          <img id="${imgId}" src="${imgSrc}" alt="Chart" loading="lazy"
+               onerror="this.style.display='none'; document.getElementById('${svgId}').style.display='block';" />
+          <div id="${svgId}" style="display:none;">${svgMarkup}</div>
+        `;
+      }
+
+      /* ─── Icon SVGs ─────────────────────────────────────── */
+
+      const icons = {
+        steps: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4v16"/><path d="M17 4v16"/><path d="M19 8h-4"/><path d="M15 16h4"/><path d="M5 4v16"/><path d="M9 4v16"/><path d="M11 8H7"/><path d="M7 16h4"/></svg>`,
+        sleep: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`,
+        stress: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`,
+        coaching: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
+        info: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>`,
+        brand: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`,
+        arrowUp: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>`,
+        check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`,
+      };
+
+      /* ─── Render ────────────────────────────────────────── */
+
+      function render(data) {
+        const app = document.getElementById('app');
+        const ws  = data.weekly_summary;
+        const dd  = data.daily_data;
+        const bm  = data.benchmarks;
+        const cm  = data.coaching_messages;
+        const stress = avgStress(dd);
+
+        // Benchmark computations
+        const stepsPct  = bm.recommended_steps  ? Math.min((ws.avg_steps / bm.recommended_steps) * 100, 100) : 0;
+        const sleepPct  = bm.recommended_sleep_hours ? Math.min((ws.avg_sleep_hours / bm.recommended_sleep_hours) * 100, 100) : 0;
+        const stepsGap  = bm.recommended_steps ? bm.recommended_steps - ws.avg_steps : 0;
+        const sleepGap  = bm.recommended_sleep_hours ? bm.recommended_sleep_hours - ws.avg_sleep_hours : 0;
+
+        function statusHTML(pct, gap, unit) {
+          if (pct >= 100) return `<span class="benchmark-card__status" style="color:var(--green)">${icons.check} Goal met!</span>`;
+          if (pct >= 85)  return `<span class="benchmark-card__status" style="color:var(--teal)">${icons.arrowUp} Almost there — ${Math.abs(gap).toLocaleString('en-US', {maximumFractionDigits:1})} ${unit} to go</span>`;
+          return `<span class="benchmark-card__status" style="color:var(--amber)">${icons.arrowUp} ${Math.abs(gap).toLocaleString('en-US', {maximumFractionDigits:1})} ${unit} below target</span>`;
+        }
+
+        const coachingIcons = [icons.steps, icons.stress, icons.sleep];
+
+        app.innerHTML = `
+          <!-- Header -->
+          <header class="header animate-in" style="animation-delay:.1s">
+            <div class="header__brand">${icons.brand} Samsung Health</div>
+            <h1 class="header__greeting">${data.user.name || 'Your'}'s Week</h1>
+            <p class="header__week">${formatWeekRange(data.user.week_of, dd)}</p>
+          </header>
+
+          <!-- Headline Stats -->
+          <p class="section-label animate-in" style="animation-delay:.2s">Overview</p>
+          <div class="stats-row animate-in" style="animation-delay:.25s">
+            <div class="stat-tile stat-tile--teal" id="tile-steps">
+              <div class="stat-tile__icon">${icons.steps}</div>
+              <div class="stat-tile__value">${fmtNum(ws.avg_steps)}</div>
+              <div class="stat-tile__label">Avg Steps</div>
+            </div>
+            <div class="stat-tile stat-tile--indigo" id="tile-sleep">
+              <div class="stat-tile__icon">${icons.sleep}</div>
+              <div class="stat-tile__value">${fmtNum(ws.avg_sleep_hours, 1)}<span style="font-size:.65em;font-weight:600;opacity:.7;">h</span></div>
+              <div class="stat-tile__label">Avg Sleep</div>
+            </div>
+            <div class="stat-tile stat-tile--coral" id="tile-stress">
+              <div class="stat-tile__icon">${icons.stress}</div>
+              <div class="stat-tile__value">${stress}</div>
+              <div class="stat-tile__label">Avg Stress</div>
+            </div>
+          </div>
+
+          <!-- Charts -->
+          <p class="section-label animate-in" style="animation-delay:.35s">Daily Trends</p>
+          <div class="chart-grid animate-in" style="animation-delay:.4s">
+            <div class="chart-card" id="chart-steps">
+              <div class="chart-card__header">
+                <span class="chart-card__dot" style="background:var(--teal)"></span>
+                <span class="chart-card__title">Steps</span>
+                <span class="chart-card__subtitle">7-day trend</span>
+              </div>
+              <div class="chart-card__body">
+                ${chartImgOrSVG('steps_chart.png', buildStepsLineChart, dd)}
+              </div>
+            </div>
+            <div class="chart-card" id="chart-sleep">
+              <div class="chart-card__header">
+                <span class="chart-card__dot" style="background:var(--indigo)"></span>
+                <span class="chart-card__title">Sleep</span>
+                <span class="chart-card__subtitle">hours per night</span>
+              </div>
+              <div class="chart-card__body">
+                ${chartImgOrSVG('sleep_chart.png', buildSleepBarChart, dd)}
+              </div>
+            </div>
+            <div class="chart-card" id="chart-stress">
+              <div class="chart-card__header">
+                <span class="chart-card__dot" style="background:var(--coral)"></span>
+                <span class="chart-card__title">Stress</span>
+                <span class="chart-card__subtitle">daily score (0–100)</span>
+              </div>
+              <div class="chart-card__body">
+                ${chartImgOrSVG('stress_chart.png', buildStressLineChart, dd)}
+              </div>
+            </div>
+          </div>
+
+          <!-- Benchmarks -->
+          ${bm.recommended_steps || bm.recommended_sleep_hours ? `
+          <p class="section-label animate-in" style="animation-delay:.5s">How You're Tracking</p>
+          <div class="benchmark-grid animate-in" style="animation-delay:.55s">
+            ${bm.recommended_steps ? `
+            <div class="benchmark-card" id="benchmark-steps">
+              <div class="benchmark-card__label">Daily Steps Goal</div>
+              <div class="benchmark-card__numbers">
+                <span class="benchmark-card__actual" style="color:var(--teal)">${fmtNum(ws.avg_steps)}</span>
+                <span class="benchmark-card__divider">of</span>
+                <span class="benchmark-card__target">${fmtNum(bm.recommended_steps)}</span>
+              </div>
+              <div class="benchmark-bar">
+                <div class="benchmark-bar__fill" style="width:${stepsPct.toFixed(1)}%; background:var(--teal);"></div>
+              </div>
+              ${statusHTML(stepsPct, stepsGap, 'steps')}
+              ${bm.source ? `<div class="benchmark-card__source">Source: ${bm.source}</div>` : ''}
+            </div>` : ''}
+
+            ${bm.recommended_sleep_hours ? `
+            <div class="benchmark-card" id="benchmark-sleep">
+              <div class="benchmark-card__label">Nightly Sleep Goal</div>
+              <div class="benchmark-card__numbers">
+                <span class="benchmark-card__actual" style="color:var(--indigo)">${fmtNum(ws.avg_sleep_hours, 1)}h</span>
+                <span class="benchmark-card__divider">of</span>
+                <span class="benchmark-card__target">${fmtNum(bm.recommended_sleep_hours, 1)}h</span>
+              </div>
+              <div class="benchmark-bar">
+                <div class="benchmark-bar__fill" style="width:${sleepPct.toFixed(1)}%; background:var(--indigo);"></div>
+              </div>
+              ${statusHTML(sleepPct, sleepGap, 'hrs')}
+              ${bm.source ? `<div class="benchmark-card__source">Source: ${bm.source}</div>` : ''}
+            </div>` : ''}
+          </div>` : ''}
+
+          <!-- Coaching -->
+          ${cm && cm.length && cm[0].message ? `
+          <p class="section-label animate-in" style="animation-delay:.65s">Your Coach Says</p>
+          <div class="coaching-stack animate-in" style="animation-delay:.7s">
+            ${cm.map((c, i) => `
+            <div class="coaching-card" id="coaching-${i}">
+              <div class="coaching-card__icon">${coachingIcons[i % coachingIcons.length]}</div>
+              <div class="coaching-card__text">
+                <p class="coaching-card__message">${c.message}</p>
+                ${c.based_on ? `<p class="coaching-card__basis">${icons.info} Based on: ${c.based_on}</p>` : ''}
+              </div>
+            </div>`).join('')}
+          </div>` : ''}
+
+          <footer class="footer animate-in" style="animation-delay:.8s">
+            Samsung Health · Weekly Wellness Report
+          </footer>
+        `;
+
+        // Animate benchmark bars after a tick
+        requestAnimationFrame(() => {
+          document.querySelectorAll('.benchmark-bar__fill').forEach(el => {
+            const w = el.style.width;
+            el.style.width = '0%';
+            requestAnimationFrame(() => { el.style.width = w; });
+          });
+        });
+      }
+
+      /* ─── Data Loading ──────────────────────────────────── */
+
+      fetch('emily_data.json')
+        .then(r => {
+          if (!r.ok) throw new Error(`HTTP ${r.status}`);
+          return r.json();
+        })
+        .then(data => {
+          const loader = document.getElementById('loadingScreen');
+          const app    = document.getElementById('app');
+          render(data);
+          app.style.display = 'block';
+          loader.classList.add('hide');
+          setTimeout(() => loader.remove(), 500);
+        })
+        .catch(err => {
+          console.error('Failed to load wellness data:', err);
+          const loader = document.getElementById('loadingScreen');
+          const app    = document.getElementById('app');
+          app.innerHTML = `<div class="error-msg">
+            <p>Couldn't load wellness data.</p>
+            <p style="font-size:.75rem;font-weight:400;color:var(--text-muted);margin-top:8px;">
+              Make sure <code>emily_data.json</code> is in the same folder as this page.
+            </p>
+          </div>`;
+          app.style.display = 'block';
+          loader.classList.add('hide');
+        });
+
+    })();
+  </script>
+</body>
+</html>
