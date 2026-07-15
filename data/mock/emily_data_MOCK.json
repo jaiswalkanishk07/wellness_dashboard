@@ -1,0 +1,31 @@
+{
+  "user": {
+    "name": "Emily Park",
+    "age": 29,
+    "week_of": "2026-07-06"
+  },
+  "daily_data": [
+    { "date": "2026-07-06", "day": "Monday",    "steps": 6200, "sleep_hours": 6.5, "resting_heart_rate": 68, "stress_score": 52, "active_minutes": 22 },
+    { "date": "2026-07-07", "day": "Tuesday",   "steps": 5800, "sleep_hours": 4.5, "resting_heart_rate": 71, "stress_score": 78, "active_minutes": 18 },
+    { "date": "2026-07-08", "day": "Wednesday", "steps": 7100, "sleep_hours": 7.0, "resting_heart_rate": 67, "stress_score": 48, "active_minutes": 25 },
+    { "date": "2026-07-09", "day": "Thursday",  "steps": 6400, "sleep_hours": 6.8, "resting_heart_rate": 69, "stress_score": 55, "active_minutes": 20 },
+    { "date": "2026-07-10", "day": "Friday",    "steps": 6900, "sleep_hours": 7.2, "resting_heart_rate": 66, "stress_score": 44, "active_minutes": 28 },
+    { "date": "2026-07-11", "day": "Saturday",  "steps": 9800, "sleep_hours": 8.1, "resting_heart_rate": 64, "stress_score": 30, "active_minutes": 45 },
+    { "date": "2026-07-12", "day": "Sunday",    "steps": 8600, "sleep_hours": 7.9, "resting_heart_rate": 65, "stress_score": 33, "active_minutes": 40 }
+  ],
+  "weekly_summary": {
+    "avg_steps": 0,
+    "avg_sleep_hours": 0,
+    "avg_resting_heart_rate": 0,
+    "total_active_minutes": 0,
+    "highest_stress_day": ""
+  },
+  "benchmarks": {
+    "recommended_steps": 0,
+    "recommended_sleep_hours": 0,
+    "source": ""
+  },
+  "coaching_messages": [
+    { "message": "", "based_on": "" }
+  ]
+}
