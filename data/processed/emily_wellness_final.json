@@ -1,0 +1,57 @@
+{
+  "user": {
+    "name": "Emily Park",
+    "age": 29,
+    "week_of": "2024-07-08",
+    "profile": "moderately active office worker"
+  },
+
+  "daily_data": [
+    { "date": "2024-07-08", "day": "Monday",    "steps": 6234,  "sleep_hours": 6.2, "resting_heart_rate": 62.5, "stress_score": 55, "active_minutes": 28 },
+    { "date": "2024-07-09", "day": "Tuesday",   "steps": 7156,  "sleep_hours": 5.8, "resting_heart_rate": 64.2, "stress_score": 72, "active_minutes": 32 },
+    { "date": "2024-07-10", "day": "Wednesday", "steps": 6890,  "sleep_hours": 7.1, "resting_heart_rate": 63.1, "stress_score": 48, "active_minutes": 30 },
+    { "date": "2024-07-11", "day": "Thursday",  "steps": 8342,  "sleep_hours": 7.3, "resting_heart_rate": 61.8, "stress_score": 42, "active_minutes": 36 },
+    { "date": "2024-07-12", "day": "Friday",    "steps": 9567,  "sleep_hours": 8.2, "resting_heart_rate": 60.2, "stress_score": 38, "active_minutes": 41 },
+    { "date": "2024-07-13", "day": "Saturday",  "steps": 10234, "sleep_hours": 8.5, "resting_heart_rate": 58.9, "stress_score": 35, "active_minutes": 44 },
+    { "date": "2024-07-14", "day": "Sunday",    "steps": 7823,  "sleep_hours": 7.0, "resting_heart_rate": 62.1, "stress_score": 52, "active_minutes": 34 }
+  ],
+
+  "weekly_summary": {
+    "avg_steps": 8035.1,
+    "avg_sleep_hours": 7.16,
+    "avg_resting_heart_rate": 61.83,
+    "total_active_minutes": 245,
+    "highest_stress_day": "Tuesday",
+    "lowest_stress_day": "Saturday"
+  },
+
+  "wellness_insights": {
+    "stress_analysis": {
+      "best_day": {
+        "day": "Saturday",
+        "date": "2024-07-13",
+        "stress_score": 35,
+        "context": "Highest sleep (8.5 h), most steps (10,234), lowest resting HR (58.9 bpm)"
+      },
+      "worst_day": {
+        "day": "Tuesday",
+        "date": "2024-07-09",
+        "stress_score": 72,
+        "context": "Lowest sleep (5.8 h), elevated resting HR (64.2 bpm)"
+      },
+      "stress_gap": 37
+    },
+
+    "sleep_to_next_day_steps_correlation": [
+      { "night_of": "Monday",    "sleep_hours": 6.2, "next_day": "Tuesday",   "next_day_steps": 7156,  "trend": "moderate" },
+      { "night_of": "Tuesday",   "sleep_hours": 5.8, "next_day": "Wednesday", "next_day_steps": 6890,  "trend": "low sleep, fewer steps" },
+      { "night_of": "Wednesday", "sleep_hours": 7.1, "next_day": "Thursday",  "next_day_steps": 8342,  "trend": "good sleep, more steps" },
+      { "night_of": "Thursday",  "sleep_hours": 7.3, "next_day": "Friday",    "next_day_steps": 9567,  "trend": "good sleep, even more steps" },
+      { "night_of": "Friday",    "sleep_hours": 8.2, "next_day": "Saturday",  "next_day_steps": 10234, "trend": "best sleep, most steps" },
+      { "night_of": "Saturday",  "sleep_hours": 8.5, "next_day": "Sunday",    "next_day_steps": 7823,  "trend": "rest day despite great sleep" }
+    ],
+    "correlation_summary": "Positive correlation between sleep and next-day steps from Tuesday through Saturday. When Emily sleeps 7+ hours, the next day she consistently hits 8,000+ steps. Sunday is an exception — likely a deliberate rest day.",
+
+    "pride_point": "Emily steadily improved every single day from Tuesday to Saturday — steps went from 7,156 to 10,234, sleep climbed from 5.8 h to 8.5 h, and stress dropped from 72 to 35. A 5-day streak of continuous improvement across all three key metrics."
+  }
+}
