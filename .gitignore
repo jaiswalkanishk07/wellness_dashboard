@@ -1,5 +1,5 @@
 # Local configurations containing API credentials
-dashboard/config.js
+
 
 # OS files
 .DS_Store
@@ -18,5 +18,4 @@ desktop.ini
 .system_generated/
 *.log
 
-# Jupyter Notebook checkpoints
-.ipynb_checkpoints/
+
