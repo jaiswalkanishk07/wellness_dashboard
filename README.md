@@ -20,7 +20,7 @@ The dashboard displays weekly health metrics, trend charts, and coaching insight
 
 ```
 ├── data/
-│   ├── mock/                  # Original raw narratives and mock exploration scripts
+exploration scripts
 │   └── processed/             # Cleaned and processed wellness data JSON/MD
 ├── docs/
 │   └── wellness_benchmarks.md # Health benchmarks compiled from WHO, CDC, etc.
