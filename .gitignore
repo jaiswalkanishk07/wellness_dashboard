@@ -1,0 +1,22 @@
+# Local configurations containing API credentials
+dashboard/config.js
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE files
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# Task logs and scratch files
+.system_generated/
+*.log
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/

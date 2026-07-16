@@ -1,48 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Weekly Wellness — Samsung Health</title>
-  <meta name="description" content="Weekly wellness dashboard for Samsung Health — personalized health insights, activity charts, and coaching." />
+  <meta name="description"
+    content="Weekly wellness dashboard for Samsung Health — personalized health insights, activity charts, and coaching." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     /* ── Reset & Foundations ─────────────────────────────────── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     :root {
       /* Samsung One UI–inspired palette */
-      --bg:            #f4f6f8;
-      --surface:       #ffffff;
-      --surface-alt:   #f0f4f7;
-      --text-primary:  #1a1d23;
-      --text-secondary:#5e6572;
-      --text-muted:    #8f96a3;
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --surface-alt: #f0f4f7;
+      --text-primary: #1a1d23;
+      --text-secondary: #5e6572;
+      --text-muted: #8f96a3;
 
       /* Accent colors — soft wellness tones */
-      --teal:          #2ec4b6;
-      --teal-light:    #d0f5ef;
-      --teal-glow:     rgba(46, 196, 182, .12);
-      --indigo:        #5c6bc0;
-      --indigo-light:  #e0e3f8;
-      --indigo-glow:   rgba(92, 107, 192, .12);
-      --coral:         #ef6c57;
-      --coral-light:   #fde4df;
-      --coral-glow:    rgba(239, 108, 87, .12);
-      --amber:         #f5a623;
-      --amber-light:   #fef3da;
-      --green:         #43b581;
-      --green-light:   #d4f0e2;
+      --teal: #2ec4b6;
+      --teal-light: #d0f5ef;
+      --teal-glow: rgba(46, 196, 182, .12);
+      --indigo: #5c6bc0;
+      --indigo-light: #e0e3f8;
+      --indigo-glow: rgba(92, 107, 192, .12);
+      --coral: #ef6c57;
+      --coral-light: #fde4df;
+      --coral-glow: rgba(239, 108, 87, .12);
+      --amber: #f5a623;
+      --amber-light: #fef3da;
+      --green: #43b581;
+      --green-light: #d4f0e2;
 
       /* Layout */
-      --radius:        16px;
-      --radius-sm:     12px;
-      --shadow-sm:     0 1px 3px rgba(0,0,0,.04), 0 1px 2px rgba(0,0,0,.06);
-      --shadow-md:     0 4px 14px rgba(0,0,0,.06), 0 1px 4px rgba(0,0,0,.04);
-      --shadow-lg:     0 8px 28px rgba(0,0,0,.08);
-      --transition:    .25s cubic-bezier(.4,0,.2,1);
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, .04), 0 1px 2px rgba(0, 0, 0, .06);
+      --shadow-md: 0 4px 14px rgba(0, 0, 0, .06), 0 1px 4px rgba(0, 0, 0, .04);
+      --shadow-lg: 0 8px 28px rgba(0, 0, 0, .08);
+      --transition: .25s cubic-bezier(.4, 0, .2, 1);
     }
 
     html {
@@ -68,7 +76,9 @@
     }
 
     @media (min-width: 768px) {
-      .shell { max-width: 760px; }
+      .shell {
+        max-width: 760px;
+      }
     }
 
     /* ── Header ──────────────────────────────────────────────── */
@@ -76,6 +86,7 @@
       padding: 48px 0 8px;
       text-align: center;
     }
+
     .header__brand {
       display: inline-flex;
       align-items: center;
@@ -87,13 +98,19 @@
       color: var(--teal);
       margin-bottom: 12px;
     }
-    .header__brand svg { width: 16px; height: 16px; }
+
+    .header__brand svg {
+      width: 16px;
+      height: 16px;
+    }
+
     .header__greeting {
       font-size: 1.55rem;
       font-weight: 700;
       color: var(--text-primary);
       margin-bottom: 4px;
     }
+
     .header__week {
       font-size: .88rem;
       color: var(--text-secondary);
@@ -116,6 +133,7 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 12px;
     }
+
     .stat-tile {
       background: var(--surface);
       border-radius: var(--radius);
@@ -126,34 +144,63 @@
       position: relative;
       overflow: hidden;
     }
+
     .stat-tile::before {
       content: '';
       position: absolute;
-      top: 0; left: 0; right: 0;
+      top: 0;
+      left: 0;
+      right: 0;
       height: 3px;
       border-radius: var(--radius) var(--radius) 0 0;
     }
+
     .stat-tile:hover {
       transform: translateY(-3px);
       box-shadow: var(--shadow-md);
     }
-    .stat-tile--teal::before  { background: var(--teal);  }
-    .stat-tile--indigo::before{ background: var(--indigo); }
-    .stat-tile--coral::before { background: var(--coral);  }
+
+    .stat-tile--teal::before {
+      background: var(--teal);
+    }
+
+    .stat-tile--indigo::before {
+      background: var(--indigo);
+    }
+
+    .stat-tile--coral::before {
+      background: var(--coral);
+    }
 
     .stat-tile__icon {
-      width: 36px; height: 36px;
+      width: 36px;
+      height: 36px;
       border-radius: 10px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       margin-bottom: 10px;
     }
-    .stat-tile--teal .stat-tile__icon  { background: var(--teal-glow);  color: var(--teal);  }
-    .stat-tile--indigo .stat-tile__icon{ background: var(--indigo-glow); color: var(--indigo); }
-    .stat-tile--coral .stat-tile__icon { background: var(--coral-glow);  color: var(--coral);  }
 
-    .stat-tile__icon svg { width: 18px; height: 18px; }
+    .stat-tile--teal .stat-tile__icon {
+      background: var(--teal-glow);
+      color: var(--teal);
+    }
+
+    .stat-tile--indigo .stat-tile__icon {
+      background: var(--indigo-glow);
+      color: var(--indigo);
+    }
+
+    .stat-tile--coral .stat-tile__icon {
+      background: var(--coral-glow);
+      color: var(--coral);
+    }
+
+    .stat-tile__icon svg {
+      width: 18px;
+      height: 18px;
+    }
 
     .stat-tile__value {
       font-size: 1.5rem;
@@ -161,9 +208,18 @@
       line-height: 1.15;
       margin-bottom: 2px;
     }
-    .stat-tile--teal .stat-tile__value  { color: var(--teal);  }
-    .stat-tile--indigo .stat-tile__value{ color: var(--indigo); }
-    .stat-tile--coral .stat-tile__value { color: var(--coral);  }
+
+    .stat-tile--teal .stat-tile__value {
+      color: var(--teal);
+    }
+
+    .stat-tile--indigo .stat-tile__value {
+      color: var(--indigo);
+    }
+
+    .stat-tile--coral .stat-tile__value {
+      color: var(--coral);
+    }
 
     .stat-tile__label {
       font-size: .68rem;
@@ -178,9 +234,15 @@
       display: grid;
       gap: 14px;
     }
+
     @media (min-width: 768px) {
-      .chart-grid { grid-template-columns: 1fr 1fr; }
-      .chart-grid .chart-card:last-child { grid-column: span 2; }
+      .chart-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .chart-grid .chart-card:last-child {
+        grid-column: span 2;
+      }
     }
 
     .chart-card {
@@ -190,7 +252,10 @@
       box-shadow: var(--shadow-sm);
       transition: box-shadow var(--transition);
     }
-    .chart-card:hover { box-shadow: var(--shadow-md); }
+
+    .chart-card:hover {
+      box-shadow: var(--shadow-md);
+    }
 
     .chart-card__header {
       display: flex;
@@ -198,16 +263,20 @@
       gap: 8px;
       margin-bottom: 16px;
     }
+
     .chart-card__dot {
-      width: 8px; height: 8px;
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
       flex-shrink: 0;
     }
+
     .chart-card__title {
       font-size: .82rem;
       font-weight: 600;
       color: var(--text-primary);
     }
+
     .chart-card__subtitle {
       margin-left: auto;
       font-size: .68rem;
@@ -219,6 +288,7 @@
       width: 100%;
       position: relative;
     }
+
     .chart-card__body img {
       width: 100%;
       height: auto;
@@ -252,8 +322,11 @@
       display: grid;
       gap: 14px;
     }
+
     @media (min-width: 768px) {
-      .benchmark-grid { grid-template-columns: 1fr 1fr; }
+      .benchmark-grid {
+        grid-template-columns: 1fr 1fr;
+      }
     }
 
     .benchmark-card {
@@ -263,6 +336,7 @@
       box-shadow: var(--shadow-sm);
       transition: transform var(--transition), box-shadow var(--transition);
     }
+
     .benchmark-card:hover {
       transform: translateY(-2px);
       box-shadow: var(--shadow-md);
@@ -283,15 +357,18 @@
       gap: 8px;
       margin-bottom: 14px;
     }
+
     .benchmark-card__actual {
       font-size: 1.6rem;
       font-weight: 800;
     }
+
     .benchmark-card__divider {
       color: var(--text-muted);
       font-size: .85rem;
       font-weight: 500;
     }
+
     .benchmark-card__target {
       font-size: 1rem;
       font-weight: 600;
@@ -306,16 +383,20 @@
       overflow: hidden;
       margin-bottom: 8px;
     }
+
     .benchmark-bar__fill {
       height: 100%;
       border-radius: 4px;
-      transition: width .8s cubic-bezier(.4,0,.2,1);
+      transition: width .8s cubic-bezier(.4, 0, .2, 1);
       position: relative;
     }
+
     .benchmark-bar__fill::after {
       content: '';
       position: absolute;
-      right: 0; top: -3px; bottom: -3px;
+      right: 0;
+      top: -3px;
+      bottom: -3px;
       width: 3px;
       border-radius: 2px;
       background: inherit;
@@ -329,7 +410,11 @@
       font-size: .72rem;
       font-weight: 600;
     }
-    .benchmark-card__status svg { width: 14px; height: 14px; }
+
+    .benchmark-card__status svg {
+      width: 14px;
+      height: 14px;
+    }
 
     .benchmark-card__source {
       font-size: .65rem;
@@ -355,31 +440,59 @@
       transition: transform var(--transition), box-shadow var(--transition);
       border-left: 3px solid transparent;
     }
+
     .coaching-card:hover {
       transform: translateY(-2px);
       box-shadow: var(--shadow-md);
     }
-    .coaching-card:nth-child(1) { border-left-color: var(--teal); }
-    .coaching-card:nth-child(2) { border-left-color: var(--coral); }
-    .coaching-card:nth-child(3) { border-left-color: var(--indigo); }
+
+    .coaching-card:nth-child(1) {
+      border-left-color: var(--teal);
+    }
+
+    .coaching-card:nth-child(2) {
+      border-left-color: var(--coral);
+    }
+
+    .coaching-card:nth-child(3) {
+      border-left-color: var(--indigo);
+    }
 
     .coaching-card__icon {
       flex-shrink: 0;
-      width: 38px; height: 38px;
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .coaching-card:nth-child(1) .coaching-card__icon { background: var(--teal-glow);  color: var(--teal);  }
-    .coaching-card:nth-child(2) .coaching-card__icon { background: var(--coral-glow);  color: var(--coral);  }
-    .coaching-card:nth-child(3) .coaching-card__icon { background: var(--indigo-glow); color: var(--indigo); }
-    .coaching-card__icon svg { width: 18px; height: 18px; }
+
+    .coaching-card:nth-child(1) .coaching-card__icon {
+      background: var(--teal-glow);
+      color: var(--teal);
+    }
+
+    .coaching-card:nth-child(2) .coaching-card__icon {
+      background: var(--coral-glow);
+      color: var(--coral);
+    }
+
+    .coaching-card:nth-child(3) .coaching-card__icon {
+      background: var(--indigo-glow);
+      color: var(--indigo);
+    }
+
+    .coaching-card__icon svg {
+      width: 18px;
+      height: 18px;
+    }
 
     .coaching-card__text {
       flex: 1;
       min-width: 0;
     }
+
     .coaching-card__message {
       font-size: .88rem;
       font-weight: 500;
@@ -387,6 +500,7 @@
       line-height: 1.55;
       margin-bottom: 6px;
     }
+
     .coaching-card__basis {
       font-size: .7rem;
       font-weight: 500;
@@ -395,7 +509,295 @@
       align-items: center;
       gap: 4px;
     }
-    .coaching-card__basis svg { width: 12px; height: 12px; opacity: .6; }
+
+    .coaching-card__basis svg {
+      width: 12px;
+      height: 12px;
+      opacity: .6;
+    }
+
+    /* ── Ask Your Coach (Live Query) ─────────────────────────── */
+    .coach-query {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 24px 20px 20px;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow var(--transition);
+    }
+
+    .coach-query:hover {
+      box-shadow: var(--shadow-md);
+    }
+
+    .coach-query__header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .coach-query__header-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--teal-glow), rgba(92, 107, 192, .1));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--teal);
+    }
+
+    .coach-query__header-icon svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .coach-query__header-text {
+      flex: 1;
+    }
+
+    .coach-query__title {
+      font-size: .88rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .coach-query__subtitle {
+      font-size: .7rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Input row */
+    .coach-query__input-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+
+    .coach-query__input {
+      flex: 1;
+      min-width: 0;
+      padding: 12px 16px;
+      border: 1.5px solid #e2e6ec;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: .85rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      background: var(--surface-alt);
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+
+    .coach-query__input::placeholder {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .coach-query__input:focus {
+      border-color: var(--teal);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px var(--teal-glow);
+    }
+
+    .coach-query__btn {
+      padding: 12px 22px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: var(--teal);
+      color: #fff;
+      font-family: inherit;
+      font-size: .82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      white-space: nowrap;
+    }
+
+    .coach-query__btn:hover {
+      background: #27b0a3;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(46, 196, 182, .3);
+    }
+
+    .coach-query__btn:active {
+      transform: translateY(0);
+      box-shadow: none;
+    }
+
+    .coach-query__btn:disabled {
+      opacity: .55;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* Suggestions */
+    .coach-query__suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+      margin-bottom: 4px;
+    }
+
+    .coach-query__suggestion {
+      padding: 6px 12px;
+      border: 1px solid #e2e6ec;
+      border-radius: 20px;
+      background: var(--surface);
+      font-family: inherit;
+      font-size: .7rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .coach-query__suggestion:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+      background: var(--teal-glow);
+    }
+
+    /* Chat history */
+    .coach-query__history {
+      max-height: 380px;
+      overflow-y: auto;
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      scrollbar-width: thin;
+      scrollbar-color: #d0d5dd transparent;
+    }
+
+    .coach-query__history::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .coach-query__history::-webkit-scrollbar-thumb {
+      background: #d0d5dd;
+      border-radius: 4px;
+    }
+
+    /* Individual exchange */
+    .chat-exchange {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .chat-bubble {
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: .84rem;
+      line-height: 1.55;
+      font-weight: 500;
+      max-width: 92%;
+      animation: chatFadeIn .35s cubic-bezier(.4, 0, .2, 1) forwards;
+      opacity: 0;
+    }
+
+    @keyframes chatFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .chat-bubble--user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, var(--teal), #27b0a3);
+      color: #fff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .chat-bubble--coach {
+      align-self: flex-start;
+      background: var(--surface-alt);
+      color: var(--text-primary);
+      border-bottom-left-radius: 4px;
+      border: 1px solid #e8ecf0;
+    }
+
+    .chat-bubble--loading {
+      align-self: flex-start;
+      background: var(--surface-alt);
+      color: var(--text-muted);
+      border-bottom-left-radius: 4px;
+      border: 1px solid #e8ecf0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chat-bubble--error {
+      align-self: flex-start;
+      background: var(--coral-light);
+      color: var(--coral);
+      border-bottom-left-radius: 4px;
+      border: 1px solid rgba(239, 108, 87, .2);
+    }
+
+    /* Typing dots animation */
+    .typing-dots {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .typing-dots span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--teal);
+      opacity: .4;
+      animation: dotPulse 1.2s ease-in-out infinite;
+    }
+
+    .typing-dots span:nth-child(2) {
+      animation-delay: .15s;
+    }
+
+    .typing-dots span:nth-child(3) {
+      animation-delay: .3s;
+    }
+
+    @keyframes dotPulse {
+
+      0%,
+      60%,
+      100% {
+        opacity: .25;
+        transform: scale(.85);
+      }
+
+      30% {
+        opacity: .9;
+        transform: scale(1.1);
+      }
+    }
+
+    /* Coach label */
+    .chat-label {
+      font-size: .62rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .06em;
+      color: var(--text-muted);
+      padding: 0 4px;
+    }
+
+    .chat-label--right {
+      text-align: right;
+    }
 
     /* ── Footer ──────────────────────────────────────────────── */
     .footer {
@@ -418,16 +820,26 @@
       z-index: 1000;
       transition: opacity .4s ease;
     }
-    .loading-screen.hide { opacity: 0; pointer-events: none; }
+
+    .loading-screen.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
 
     .loading-ring {
-      width: 36px; height: 36px;
+      width: 36px;
+      height: 36px;
       border: 3px solid var(--teal-light);
       border-top-color: var(--teal);
       border-radius: 50%;
       animation: spin .8s linear infinite;
     }
-    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
 
     .loading-text {
       font-size: .78rem;
@@ -437,13 +849,194 @@
 
     /* ── Entrance animations ─────────────────────────────────── */
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to   { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
+
     .animate-in {
       opacity: 0;
-      animation: fadeUp .5s cubic-bezier(.4,0,.2,1) forwards;
+      animation: fadeUp .5s cubic-bezier(.4, 0, .2, 1) forwards;
     }
+
+    /* ── Wellness Correlation Analyzer & API Config Panel ───── */
+    .correlation-analyzer {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-sm);
+      transition: box-shadow var(--transition);
+      margin-bottom: 24px;
+    }
+    .correlation-analyzer:hover { box-shadow: var(--shadow-md); }
+    .analyzer-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .analyzer-header-icon {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: var(--indigo-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--indigo);
+    }
+    .analyzer-header-icon svg { width: 18px; height: 18px; }
+    .analyzer-header-text { flex: 1; }
+    .analyzer-title { font-size: .88rem; font-weight: 600; color: var(--text-primary); }
+    .analyzer-subtitle { font-size: .7rem; color: var(--text-muted); font-weight: 500; }
+    .analyzer-days {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+    .analyzer-day-btn {
+      flex: 1;
+      aspect-ratio: 1;
+      border: 1.5px solid #e2e6ec;
+      border-radius: 50%;
+      background: var(--surface);
+      font-family: inherit;
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition);
+    }
+    .analyzer-day-btn:hover {
+      border-color: var(--indigo);
+      color: var(--indigo);
+      background: var(--indigo-glow);
+    }
+    .analyzer-day-btn.active {
+      border-color: var(--indigo);
+      color: #fff;
+      background: var(--indigo);
+      box-shadow: 0 4px 10px rgba(92, 107, 192, .3);
+    }
+    .analyzer-content {
+      background: var(--surface-alt);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      border: 1px dashed #d0d5dd;
+      min-height: 100px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .analyzer-placeholder {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: .8rem;
+      font-weight: 500;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .analyzer-placeholder svg { width: 24px; height: 24px; opacity: .5; }
+    .analyzer-metrics-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .analyzer-metric-item {
+      background: var(--surface);
+      padding: 8px;
+      border-radius: 8px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+    .analyzer-metric-num { font-size: 1rem; font-weight: 800; }
+    .analyzer-metric-lbl { font-size: .62rem; color: var(--text-muted); text-transform: uppercase; margin-top: 2px; }
+    .analyzer-verdict {
+      font-size: .78rem;
+      font-weight: 500;
+      line-height: 1.5;
+      color: var(--text-primary);
+      border-top: 1px solid #e2e6ec;
+      padding-top: 10px;
+      margin-top: 4px;
+    }
+
+    /* API setup alert */
+    .api-setup-panel {
+      background: var(--amber-light);
+      border: 1.5px dashed var(--amber);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      margin-bottom: 16px;
+      animation: chatFadeIn .4s ease;
+    }
+    .api-setup-title {
+      font-size: .8rem;
+      font-weight: 700;
+      color: #925800;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .api-setup-desc {
+      font-size: .72rem;
+      color: #724b07;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+    .api-setup-input-row {
+      display: flex;
+      gap: 8px;
+    }
+    .api-setup-input {
+      flex: 1;
+      padding: 8px 12px;
+      border: 1px solid #dcd1b4;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: .78rem;
+      outline: none;
+      background: #fff;
+    }
+    .api-setup-btn {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 8px;
+      background: #925800;
+      color: #fff;
+      font-family: inherit;
+      font-size: .75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background var(--transition);
+    }
+    .api-setup-btn:hover { background: #734500; }
+    .retry-btn {
+      background: none;
+      border: none;
+      color: inherit;
+      text-decoration: underline;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0;
+      font-family: inherit;
+      margin-left: 4px;
+      display: inline;
+    }
+    .retry-btn:hover { color: #d32f2f; }
 
     /* ── Error state ─────────────────────────────────────────── */
     .error-msg {
@@ -454,6 +1047,7 @@
     }
   </style>
 </head>
+
 <body>
 
   <!-- Loading indicator -->
@@ -465,6 +1059,9 @@
   <!-- Main content (hidden until data loads) -->
   <main class="shell" id="app" style="display:none;" role="main"></main>
 
+  <!-- API key (gitignored — never committed) -->
+  <script src="config.js"></script>
+
   <script>
     (() => {
       'use strict';
@@ -473,14 +1070,14 @@
 
       /** Format a date string into readable range text */
       function formatWeekRange(weekOfStr, dailyData) {
-        const months = ['January','February','March','April','May','June',
-                        'July','August','September','October','November','December'];
+        const months = ['January', 'February', 'March', 'April', 'May', 'June',
+          'July', 'August', 'September', 'October', 'November', 'December'];
         if (dailyData && dailyData.length >= 7) {
           const first = new Date(dailyData[0].date + 'T00:00:00');
-          const last  = new Date(dailyData[6].date + 'T00:00:00');
+          const last = new Date(dailyData[6].date + 'T00:00:00');
           const m1 = months[first.getMonth()], d1 = first.getDate();
-          const m2 = months[last.getMonth()],  d2 = last.getDate();
-          const y  = last.getFullYear();
+          const m2 = months[last.getMonth()], d2 = last.getDate();
+          const y = last.getFullYear();
           if (m1 === m2) return `Week of ${m1} ${d1}–${d2}, ${y}`;
           return `Week of ${m1} ${d1} – ${m2} ${d2}, ${y}`;
         }
@@ -545,7 +1142,7 @@
         const mx = Math.max(...vals) * 1.15;
         const n = vals.length;
         const barW = (W - padL - padR) / n * 0.55;
-        const gap  = (W - padL - padR) / n;
+        const gap = (W - padL - padR) / n;
 
         const bars = vals.map((v, i) => {
           const x = padL + i * gap + (gap - barW) / 2;
@@ -604,7 +1201,7 @@
       /* ─── Chart Image with Fallback ─────────────────────── */
 
       function chartImgOrSVG(imgSrc, svgBuilder, dailyData) {
-        // We'll try the image; if it fails, show inline SVG chart
+        // Try the image; if it fails, show inline SVG chart
         const imgId = 'img_' + Math.random().toString(36).slice(2, 8);
         const svgId = 'svg_' + imgId;
         const svgMarkup = svgBuilder(dailyData);
@@ -626,28 +1223,412 @@
         brand: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`,
         arrowUp: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>`,
         check: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`,
+        sparkle: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>`,
+        send: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>`,
       };
+
+      /* ─── Gemini API Configuration ──────────────────────── */
+
+      /*
+       * ⚠️  IMPORTANT — API KEY SECURITY
+       *
+       * The API key is loaded from config.js (which is .gitignored).
+       * Open config.js and paste your Gemini key there.
+       *
+       * In a production app this call would go through a backend
+       * server so the key is never exposed in client-side code.
+       */
+      function getGeminiUrl() {
+        let key = (typeof API_KEY !== 'undefined') ? API_KEY : '';
+        if (localStorage.getItem('gemini_api_key')) {
+          key = localStorage.getItem('gemini_api_key');
+        }
+        return `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${key}`;
+      }
+
+      // Chat history (kept to last 4 exchanges)
+      let chatHistory = [];
+      let wellnessData = null;
+
+      /** Build the system instruction for Gemini */
+      function buildSystemPrompt(data) {
+        return `You are a friendly, encouraging wellness coach for Samsung Health. Your name is Coach.
+
+IMPORTANT RULES:
+- Answer ONLY using the user's real health data provided below. Never invent data or give generic fitness advice.
+- Keep responses to 1–3 sentences. Be warm, supportive, and specific.
+- If the user asks about data you don't have (e.g., blood pressure, calories, weight, nutrition), say honestly that you don't have that data available this week — don't make anything up.
+- Reference specific days, numbers, and trends from the data when relevant.
+- Use a conversational, encouraging tone — like a supportive friend who happens to know their health stats.
+
+USER PROFILE:
+- Name: ${data.user.name}
+- Age: ${data.user.age}
+- Week of: ${data.user.week_of}
+
+DAILY DATA (${data.daily_data.length} days):
+${data.daily_data.map(d =>
+          `  ${d.day} (${d.date}): ${d.steps} steps, ${d.sleep_hours}h sleep, RHR ${d.resting_heart_rate} bpm, stress ${d.stress_score}/100, ${d.active_minutes} active min`
+        ).join('\n')}
+
+WEEKLY SUMMARY:
+- Avg Steps: ${data.weekly_summary.avg_steps}
+- Avg Sleep: ${data.weekly_summary.avg_sleep_hours} hrs
+- Avg Resting Heart Rate: ${data.weekly_summary.avg_resting_heart_rate} bpm
+- Total Active Minutes: ${data.weekly_summary.total_active_minutes}
+- Highest Stress Day: ${data.weekly_summary.highest_stress_day}
+
+BENCHMARKS:
+- Recommended Steps: ${data.benchmarks.recommended_steps}/day (${data.benchmarks.source})
+- Recommended Sleep: ${data.benchmarks.recommended_sleep_hours} hrs/night (${data.benchmarks.source})`;
+      }
+
+      /** Send a question to Gemini and get a response */
+      async function askGemini(question, data) {
+        const systemPrompt = buildSystemPrompt(data);
+        const fullPrompt = `${systemPrompt}\n\nUser's question: ${question}`;
+
+        const url = getGeminiUrl();
+        const response = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: fullPrompt }] }]
+          })
+        });
+
+        if (!response.ok) {
+          const errBody = await response.text().catch(() => '');
+          throw new Error(`API error ${response.status}: ${errBody}`);
+        }
+
+        const result = await response.json();
+
+        // Parse response from Gemini's response structure
+        if (result.candidates && result.candidates[0] &&
+          result.candidates[0].content && result.candidates[0].content.parts &&
+          result.candidates[0].content.parts[0]) {
+          return result.candidates[0].content.parts[0].text;
+        }
+
+        throw new Error('Unexpected API response format');
+      }
+
+      /* ─── Live Query UI ─────────────────────────────────── */
+
+      function initChatFeature() {
+        const input = document.getElementById('coach-input');
+        const btn = document.getElementById('coach-btn');
+        const hist = document.getElementById('coach-history');
+        const suggestions = document.querySelectorAll('.coach-query__suggestion');
+
+        if (!input || !btn || !hist) return;
+
+        // Check if API key is not set
+        checkApiKeyStatus();
+
+        function checkApiKeyStatus() {
+          let key = (typeof API_KEY !== 'undefined') ? API_KEY : '';
+          if (localStorage.getItem('gemini_api_key')) {
+            key = localStorage.getItem('gemini_api_key');
+          }
+
+          const isUnset = !key || key === 'YOUR_KEY_HERE' || key.trim() === '';
+          const setupContainer = document.getElementById('api-setup-container');
+          
+          if (!setupContainer) return;
+
+          if (isUnset) {
+            setupContainer.innerHTML = `
+              <div class="api-setup-panel">
+                <div class="api-setup-title">
+                  <svg style="width:16px;height:16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                  Gemini API Key Required
+                </div>
+                <div class="api-setup-desc">
+                  To interact with the live wellness coach, please configure your Gemini API Key. Paste it below for this session (it will be saved in your browser local storage), or define it permanently in <code>dashboard/config.js</code>.
+                </div>
+                <div class="api-setup-input-row">
+                  <input type="password" class="api-setup-input" id="api-key-setup-input" placeholder="Paste Gemini API Key (AIzaSy...)" />
+                  <button class="api-setup-btn" id="api-key-setup-btn">Activate</button>
+                </div>
+              </div>
+            `;
+
+            const setupInput = document.getElementById('api-key-setup-input');
+            const setupBtn = document.getElementById('api-key-setup-btn');
+
+            if (setupInput && setupBtn) {
+              setupBtn.addEventListener('click', () => {
+                const enteredKey = setupInput.value.trim();
+                if (enteredKey) {
+                  localStorage.setItem('gemini_api_key', enteredKey);
+                  setupContainer.innerHTML = `
+                    <div class="api-setup-panel" style="background:var(--green-light); border-color:var(--green); color:#1e4620;">
+                      <div class="api-setup-title" style="color:#1e4620;">
+                        <svg style="width:16px;height:16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+                        API Key Activated!
+                      </div>
+                      <div class="api-setup-desc" style="color:#2a5a2d; margin-bottom:0;">
+                        Your Gemini API key is configured. You can now use the chat box below to query Emily's wellness data.
+                      </div>
+                    </div>
+                  `;
+                  setTimeout(() => {
+                    setupContainer.innerHTML = '';
+                  }, 3000);
+                }
+              });
+            }
+          } else {
+            setupContainer.innerHTML = '';
+          }
+        }
+
+        async function runQuestion(question) {
+          // Add user bubble
+          addChatBubble('user', question);
+          input.value = '';
+          btn.disabled = true;
+          input.disabled = true;
+
+          // Add loading bubble
+          const loadingId = addLoadingBubble();
+
+          try {
+            const reply = await askGemini(question, wellnessData);
+            removeLoadingBubble(loadingId);
+            addChatBubble('coach', reply);
+          } catch (err) {
+            console.error('Gemini API error:', err);
+            removeLoadingBubble(loadingId);
+            const msg = err.message || 'Unknown error';
+            
+            // If the key was wrong, let them try entering a new one
+            if (msg.includes('400') || msg.includes('403') || msg.includes('key')) {
+              checkApiKeyStatus();
+            }
+
+            addChatBubble('error', `Error: ${msg}`, question);
+          }
+
+          btn.disabled = false;
+          input.disabled = false;
+          input.focus();
+
+          // Trim history to last 4 exchanges
+          trimHistory();
+        }
+
+        async function handleAsk() {
+          const question = input.value.trim();
+          if (!question || !wellnessData) return;
+          await runQuestion(question);
+        }
+
+        btn.addEventListener('click', handleAsk);
+        input.addEventListener('keydown', e => {
+          if (e.key === 'Enter' && !e.shiftKey) {
+            e.preventDefault();
+            handleAsk();
+          }
+        });
+
+        // Suggestion chip clicks
+        suggestions.forEach(chip => {
+          chip.addEventListener('click', () => {
+            input.value = chip.textContent;
+            input.focus();
+          });
+        });
+
+        // Retry button click listener (event delegation on history element)
+        hist.addEventListener('click', e => {
+          if (e.target && e.target.classList.contains('retry-btn')) {
+            const question = e.target.getAttribute('data-question');
+            if (question) {
+              // Remove the exchange bubble containing the error
+              const exchange = e.target.closest('.chat-exchange');
+              if (exchange) exchange.remove();
+              runQuestion(question);
+            }
+          }
+        });
+
+        function addChatBubble(type, text, questionToRetry = null) {
+          const exchange = document.createElement('div');
+          exchange.className = 'chat-exchange';
+
+          if (type === 'user') {
+            exchange.innerHTML = `
+              <div class="chat-label chat-label--right">You</div>
+              <div class="chat-bubble chat-bubble--user">${escapeHtml(text)}</div>
+            `;
+          } else if (type === 'coach') {
+            exchange.innerHTML = `
+              <div class="chat-label">Coach</div>
+              <div class="chat-bubble chat-bubble--coach">${escapeHtml(text)}</div>
+            `;
+          } else if (type === 'error') {
+            exchange.innerHTML = `
+              <div class="chat-label">Coach</div>
+              <div class="chat-bubble chat-bubble--error">
+                ${escapeHtml(text)}
+                ${questionToRetry ? `<button class="retry-btn" data-question="${escapeHtml(questionToRetry)}">Retry</button>` : ''}
+              </div>
+            `;
+          }
+
+          hist.appendChild(exchange);
+          hist.scrollTop = hist.scrollHeight;
+
+          // Store in history
+          chatHistory.push({ type, text });
+        }
+
+        function addLoadingBubble() {
+          const id = 'loading_' + Date.now();
+          const exchange = document.createElement('div');
+          exchange.className = 'chat-exchange';
+          exchange.id = id;
+          exchange.innerHTML = `
+            <div class="chat-label">Coach</div>
+            <div class="chat-bubble chat-bubble--loading">
+              <div class="typing-dots">
+                <span></span><span></span><span></span>
+              </div>
+              Thinking…
+            </div>
+          `;
+          hist.appendChild(exchange);
+          hist.scrollTop = hist.scrollHeight;
+          return id;
+        }
+
+        function removeLoadingBubble(id) {
+          const el = document.getElementById(id);
+          if (el) el.remove();
+        }
+
+        function trimHistory() {
+          const maxExchanges = 4;
+          const exchanges = hist.querySelectorAll('.chat-exchange');
+          const maxElements = maxExchanges * 2;
+          while (exchanges.length > maxElements) {
+            const first = hist.firstElementChild;
+            if (first) {
+              first.style.transition = 'opacity .2s ease';
+              first.style.opacity = '0';
+              setTimeout(() => first.remove(), 200);
+            }
+            if (chatHistory.length > maxElements) {
+              chatHistory.shift();
+            }
+            break; 
+          }
+        }
+
+        function escapeHtml(str) {
+          const div = document.createElement('div');
+          div.textContent = str;
+          return div.innerHTML;
+        }
+      }
+
+      /** Interactive Daily Correlation Analyzer */
+      function initCorrelationAnalyzer(dailyData) {
+        const btns = document.querySelectorAll('.analyzer-day-btn');
+        const details = document.getElementById('analyzer-details');
+        if (!btns || !details) return;
+
+        btns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            btns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            const idx = parseInt(btn.getAttribute('data-index'), 10);
+            const dayData = dailyData[idx];
+            if (!dayData) return;
+
+            let sleepVerdict = '';
+            let stepsVerdict = '';
+            let relationship = '';
+
+            if (dayData.sleep_hours >= 7.5) {
+              sleepVerdict = "Generous sleep";
+            } else if (dayData.sleep_hours >= 7.0) {
+              sleepVerdict = "Good sleep";
+            } else if (dayData.sleep_hours >= 6.0) {
+              sleepVerdict = "Moderate sleep";
+            } else {
+              sleepVerdict = "Insufficient sleep";
+            }
+
+            if (dayData.steps >= 9500) {
+              stepsVerdict = "high activity";
+            } else if (dayData.steps >= 8000) {
+              stepsVerdict = "moderate-to-high activity";
+            } else if (dayData.steps >= 7000) {
+              stepsVerdict = "moderate activity";
+            } else {
+              stepsVerdict = "lower activity";
+            }
+
+            if (dayData.sleep_hours < 6.0 && dayData.stress_score >= 60) {
+              relationship = `🚨 Emily got only <strong>${dayData.sleep_hours}h of sleep</strong> last night, which directly matches a significant spike in stress (<strong>${dayData.stress_score}/100</strong>) and a higher resting heart rate of <strong>${dayData.resting_heart_rate} bpm</strong>. This highlights the strong correlation between fatigue and weekday mental workload.`;
+            } else if (dayData.sleep_hours >= 8.0 && dayData.stress_score <= 40) {
+              relationship = `🟢 Excellent recovery day! A robust <strong>${dayData.sleep_hours}h of sleep</strong> coincided with Emily's lowest stress level of the week (<strong>${dayData.stress_score}/100</strong>), allowing her to hit a weekly high of <strong>${dayData.steps.toLocaleString()} steps</strong> with a relaxed resting heart rate (<strong>${dayData.resting_heart_rate} bpm</strong>).`;
+            } else if (dayData.sleep_hours >= 7.0 && dayData.steps >= 8000 && dayData.stress_score <= 50) {
+              relationship = `💪 Hitting sleep targets (<strong>${dayData.sleep_hours}h</strong>) helped sustain good energy levels, enabling Emily to accomplish a highly active day of <strong>${dayData.steps.toLocaleString()} steps</strong> while maintaining low-to-moderate stress (<strong>${dayData.stress_score}/100</strong>).`;
+            } else if (dayData.day === "Sunday") {
+              relationship = `🧘 Sunday represents a rest and recovery day. Although sleep was healthy (<strong>${dayData.sleep_hours}h</strong>) and steps were lower, her stress levels rose slightly (<strong>${dayData.stress_score}/100</strong>), which is a common "pre-workweek" trend.`;
+            } else {
+              relationship = `ℹ️ On ${dayData.day}, Emily walked <strong>${dayData.steps.toLocaleString()} steps</strong>, slept <strong>${dayData.sleep_hours} hours</strong>, and had a stress score of <strong>${dayData.stress_score}/100</strong> with a resting heart rate of <strong>${dayData.resting_heart_rate} bpm</strong>.`;
+            }
+
+            details.innerHTML = `
+              <div class="analyzer-metrics-row animate-in" style="animation-delay:.05s">
+                <div class="analyzer-metric-item" style="border-bottom: 3px solid var(--teal)">
+                  <div class="analyzer-metric-num" style="color:var(--teal)">${dayData.steps.toLocaleString()}</div>
+                  <div class="analyzer-metric-lbl">Steps (${stepsVerdict})</div>
+                </div>
+                <div class="analyzer-metric-item" style="border-bottom: 3px solid var(--indigo)">
+                  <div class="analyzer-metric-num" style="color:var(--indigo)">${dayData.sleep_hours}h</div>
+                  <div class="analyzer-metric-lbl">Sleep (${sleepVerdict})</div>
+                </div>
+                <div class="analyzer-metric-item" style="border-bottom: 3px solid var(--coral)">
+                  <div class="analyzer-metric-num" style="color:var(--coral)">${dayData.stress_score}</div>
+                  <div class="analyzer-metric-lbl">Stress Score</div>
+                </div>
+              </div>
+              <div class="analyzer-verdict animate-in" style="animation-delay:.1s">
+                ${relationship}
+              </div>
+            `;
+          });
+        });
+      }
 
       /* ─── Render ────────────────────────────────────────── */
 
       function render(data) {
         const app = document.getElementById('app');
-        const ws  = data.weekly_summary;
-        const dd  = data.daily_data;
-        const bm  = data.benchmarks;
-        const cm  = data.coaching_messages;
+        const ws = data.weekly_summary;
+        const dd = data.daily_data;
+        const bm = data.benchmarks;
+        const cm = data.coaching_messages;
         const stress = avgStress(dd);
 
         // Benchmark computations
-        const stepsPct  = bm.recommended_steps  ? Math.min((ws.avg_steps / bm.recommended_steps) * 100, 100) : 0;
-        const sleepPct  = bm.recommended_sleep_hours ? Math.min((ws.avg_sleep_hours / bm.recommended_sleep_hours) * 100, 100) : 0;
-        const stepsGap  = bm.recommended_steps ? bm.recommended_steps - ws.avg_steps : 0;
-        const sleepGap  = bm.recommended_sleep_hours ? bm.recommended_sleep_hours - ws.avg_sleep_hours : 0;
+        const stepsPct = bm.recommended_steps ? Math.min((ws.avg_steps / bm.recommended_steps) * 100, 100) : 0;
+        const sleepPct = bm.recommended_sleep_hours ? Math.min((ws.avg_sleep_hours / bm.recommended_sleep_hours) * 100, 100) : 0;
+        const stepsGap = bm.recommended_steps ? bm.recommended_steps - ws.avg_steps : 0;
+        const sleepGap = bm.recommended_sleep_hours ? bm.recommended_sleep_hours - ws.avg_sleep_hours : 0;
 
         function statusHTML(pct, gap, unit) {
           if (pct >= 100) return `<span class="benchmark-card__status" style="color:var(--green)">${icons.check} Goal met!</span>`;
-          if (pct >= 85)  return `<span class="benchmark-card__status" style="color:var(--teal)">${icons.arrowUp} Almost there — ${Math.abs(gap).toLocaleString('en-US', {maximumFractionDigits:1})} ${unit} to go</span>`;
-          return `<span class="benchmark-card__status" style="color:var(--amber)">${icons.arrowUp} ${Math.abs(gap).toLocaleString('en-US', {maximumFractionDigits:1})} ${unit} below target</span>`;
+          if (pct >= 85) return `<span class="benchmark-card__status" style="color:var(--teal)">${icons.arrowUp} Almost there — ${Math.abs(gap).toLocaleString('en-US', { maximumFractionDigits: 1 })} ${unit} to go</span>`;
+          return `<span class="benchmark-card__status" style="color:var(--amber)">${icons.arrowUp} ${Math.abs(gap).toLocaleString('en-US', { maximumFractionDigits: 1 })} ${unit} below target</span>`;
         }
 
         const coachingIcons = [icons.steps, icons.stress, icons.sleep];
@@ -690,7 +1671,7 @@
                 <span class="chart-card__subtitle">7-day trend</span>
               </div>
               <div class="chart-card__body">
-                ${chartImgOrSVG('steps_chart.png', buildStepsLineChart, dd)}
+                ${chartImgOrSVG('assets/emily_daily_steps.png', buildStepsLineChart, dd)}
               </div>
             </div>
             <div class="chart-card" id="chart-sleep">
@@ -700,7 +1681,7 @@
                 <span class="chart-card__subtitle">hours per night</span>
               </div>
               <div class="chart-card__body">
-                ${chartImgOrSVG('sleep_chart.png', buildSleepBarChart, dd)}
+                ${chartImgOrSVG('assets/emily_daily_sleep.png', buildSleepBarChart, dd)}
               </div>
             </div>
             <div class="chart-card" id="chart-stress">
@@ -710,7 +1691,7 @@
                 <span class="chart-card__subtitle">daily score (0–100)</span>
               </div>
               <div class="chart-card__body">
-                ${chartImgOrSVG('stress_chart.png', buildStressLineChart, dd)}
+                ${chartImgOrSVG('assets/emily_stress_trend.png', buildStressLineChart, dd)}
               </div>
             </div>
           </div>
@@ -764,7 +1745,58 @@
             </div>`).join('')}
           </div>` : ''}
 
-          <footer class="footer animate-in" style="animation-delay:.8s">
+          <!-- Correlation Analyzer -->
+          <p class="section-label animate-in" style="animation-delay:.75s">Weekly Correlation Analyzer</p>
+          <div class="correlation-analyzer animate-in" style="animation-delay:.8s" id="correlation-section">
+            <div class="analyzer-header">
+              <div class="analyzer-header-icon">${icons.sleep}</div>
+              <div class="analyzer-header-text">
+                <div class="analyzer-title">Sleep & Stress Correlation</div>
+                <div class="analyzer-subtitle">Select a day to analyze daily health correlations</div>
+              </div>
+            </div>
+            <div class="analyzer-days">
+              ${dd.map((d, i) => `<button class="analyzer-day-btn" data-index="${i}">${d.day.substring(0, 2)}</button>`).join('')}
+            </div>
+            <div class="analyzer-content" id="analyzer-details">
+              <div class="analyzer-placeholder">
+                <svg style="width:24px;height:24px;opacity:0.5;margin-bottom:6px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                Select a day above to analyze how sleep, steps, and stress correlate
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Query — Ask Your Coach -->
+          <p class="section-label animate-in" style="animation-delay:.85s">Ask Your Coach</p>
+          <div class="coach-query animate-in" style="animation-delay:.9s" id="coach-query-section">
+            <div class="coach-query__header">
+              <div class="coach-query__header-icon">${icons.sparkle}</div>
+              <div class="coach-query__header-text">
+                <div class="coach-query__title">Wellness Coach</div>
+                <div class="coach-query__subtitle">Ask anything about your week — powered by AI</div>
+              </div>
+            </div>
+            <div id="api-setup-container"></div>
+            <div class="coach-query__input-row">
+              <input
+                type="text"
+                class="coach-query__input"
+                id="coach-input"
+                placeholder="e.g. How was my sleep this week?"
+                autocomplete="off"
+              />
+              <button class="coach-query__btn" id="coach-btn">Ask</button>
+            </div>
+            <div class="coach-query__suggestions">
+              <button class="coach-query__suggestion">How was my sleep this week?</button>
+              <button class="coach-query__suggestion">Which day was I most active?</button>
+              <button class="coach-query__suggestion">Why was Tuesday stressful?</button>
+              <button class="coach-query__suggestion">Am I hitting my step goal?</button>
+            </div>
+            <div class="coach-query__history" id="coach-history"></div>
+          </div>
+
+          <footer class="footer animate-in" style="animation-delay:1s">
             Samsung Health · Weekly Wellness Report
           </footer>
         `;
@@ -777,6 +1809,10 @@
             requestAnimationFrame(() => { el.style.width = w; });
           });
         });
+
+        // Initialize the interactive features
+        initChatFeature();
+        initCorrelationAnalyzer(dd);
       }
 
       /* ─── Data Loading ──────────────────────────────────── */
@@ -787,8 +1823,9 @@
           return r.json();
         })
         .then(data => {
+          wellnessData = data; // Store for Gemini context
           const loader = document.getElementById('loadingScreen');
-          const app    = document.getElementById('app');
+          const app = document.getElementById('app');
           render(data);
           app.style.display = 'block';
           loader.classList.add('hide');
@@ -797,7 +1834,7 @@
         .catch(err => {
           console.error('Failed to load wellness data:', err);
           const loader = document.getElementById('loadingScreen');
-          const app    = document.getElementById('app');
+          const app = document.getElementById('app');
           app.innerHTML = `<div class="error-msg">
             <p>Couldn't load wellness data.</p>
             <p style="font-size:.75rem;font-weight:400;color:var(--text-muted);margin-top:8px;">
@@ -811,4 +1848,5 @@
     })();
   </script>
 </body>
+
 </html>
