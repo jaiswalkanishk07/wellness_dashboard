@@ -5,18 +5,34 @@ import { cn } from '@/lib/utils';
 import { useTheme } from 'next-themes';
 import { Moon, Sun, ArrowRight } from 'lucide-react';
 import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { RunningLoader } from '@/components/running-loader';
 
 export default function LandingPage() {
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
+  const [showLoader, setShowLoader] = useState(false);
+  const router = useRouter();
 
   useEffect(() => { setMounted(true); }, []);
 
   const isDark = resolvedTheme === 'dark';
 
+  const handleStartTransition = (e: React.MouseEvent) => {
+    e.preventDefault();
+    setShowLoader(true);
+  };
+
+  const handleLoaderDone = () => {
+    router.push('/dashboard');
+  };
+
   return (
     <main className="relative flex h-screen w-full items-center justify-center overflow-hidden">
       <DottedSurface />
+
+      {/* Running Loader overlay */}
+      {showLoader && <RunningLoader onDone={handleLoaderDone} />}
 
       {/* Theme toggle */}
       {mounted && (
@@ -59,9 +75,9 @@ export default function LandingPage() {
         </div>
 
         {/* CTA */}
-        <a
+        <button
           id="open-dashboard"
-          href="/dashboard"
+          onClick={handleStartTransition}
           className={cn(
             'group inline-flex items-center gap-2.5 rounded-2xl px-8 py-4',
             'bg-foreground text-background font-semibold text-sm',
@@ -71,7 +87,7 @@ export default function LandingPage() {
         >
           <span>View Dashboard</span>
           <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-        </a>
+        </button>
 
         <p className="text-xs text-muted-foreground/50">Powered by AI · ZenStats</p>
       </div>
