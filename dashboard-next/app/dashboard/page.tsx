@@ -4,10 +4,12 @@ import { StatCard } from '@/components/dashboard/stat-card';
 import { BenchmarkBar } from '@/components/dashboard/benchmark-bar';
 import { AiCoachingSection } from '@/components/dashboard/ai-coaching-section';
 import { WellnessChat } from '@/components/dashboard/wellness-chat';
+import { DayFlowTimeline } from '@/components/dashboard/day-flow-timeline';
 import { StepsBarChart } from '@/components/charts/steps-bar-chart';
 import { SleepChart } from '@/components/charts/sleep-chart';
 import { StressChart } from '@/components/charts/stress-chart';
 import { ActiveMinutesChart } from '@/components/charts/active-minutes-chart';
+import { WellnessRadar } from '@/components/charts/wellness-radar';
 import { emilyData } from '@/lib/data';
 import { Footprints, BedDouble, Heart, Activity, Brain } from 'lucide-react';
 
@@ -29,6 +31,17 @@ export default function DashboardPage() {
             <StatCard iconNode={<Heart      className="h-4 w-4 text-rose-500" />}   label="Resting HR"     value={`${ws.avg_resting_heart_rate.toFixed(0)}`} sub="bpm · weekly avg"                                           color="rose"   delay={0.16} />
             <StatCard iconNode={<Activity   className="h-4 w-4 text-amber-500" />}  label="Active Minutes" value={`${ws.total_active_minutes}`}              sub="total this week"                                            color="amber"  delay={0.24} />
             <StatCard iconNode={<Brain      className="h-4 w-4 text-violet-500" />} label="Peak Stress"    value="72"                                        sub={`${ws.highest_stress_day} · highest day`}                   color="violet" delay={0.32} />
+          </div>
+        </section>
+
+        {/* ── Wellness DNA ────────────────────────────────── */}
+        <section>
+          <p className="mb-4 text-xs font-semibold uppercase tracking-widest text-slate-400">Wellness DNA</p>
+          <div className="grid gap-4 lg:grid-cols-3">
+            <div className="lg:col-span-2">
+              <DayFlowTimeline data={daily_data} />
+            </div>
+            <WellnessRadar data={daily_data} />
           </div>
         </section>
 
@@ -54,7 +67,6 @@ export default function DashboardPage() {
               <BenchmarkBar label="Sleep Hours"  actual={ws.avg_sleep_hours}  target={benchmarks.recommended_sleep_hours} unit="hrs"   color="indigo" delay={0.15} />
             </div>
           </div>
-
           <AiCoachingSection />
         </section>
 
@@ -66,7 +78,7 @@ export default function DashboardPage() {
 
         {/* Footer */}
         <footer className="border-t border-slate-100 pt-6 text-center text-xs text-slate-300">
-          ZenStats · Powered by Gemini · Data from Samsung Health · {benchmarks.source}
+          ZenStats · Powered by Groq AI · {benchmarks.source}
         </footer>
       </div>
     </div>

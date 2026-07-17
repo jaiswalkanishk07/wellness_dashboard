@@ -11,7 +11,7 @@ const outfit = Outfit({
 
 export const metadata: Metadata = {
   title: "ZenStats — Wellness Dashboard",
-  description: "Weekly wellness insights powered by Samsung Health.",
+  description: "Weekly wellness insights powered by AI — ZenStats.",
 };
 
 export default function RootLayout({
