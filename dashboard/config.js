@@ -7,4 +7,4 @@
  * In a production app, this key would live on a backend server,
  * not in any client-side file.
  */
-const API_KEY = "AQ.Ab8RN6LnDNabuIyp8bowIr4NY6W3CFbER7vi3vFwGfQZISik-w";
+const API_KEY = "put_yo_api_key_in_quotes";
