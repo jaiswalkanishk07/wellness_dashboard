@@ -28,13 +28,13 @@ function CustomTooltip({ active, payload }: { active?: boolean; payload?: Toolti
 export function StepsBarChart({ data }: { data: DailyEntry[] }) {
   const maxSteps = Math.max(...data.map(d => d.steps));
   return (
-    <div className="flex flex-col gap-4 rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
+    <div className="flex flex-col gap-4 rounded-2xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-700/60 dark:bg-slate-800/80">
       <div className="flex items-center justify-between">
         <div>
-          <h3 className="font-semibold text-slate-800">Daily Steps</h3>
-          <p className="text-xs text-slate-400 mt-0.5">Hover bars for details</p>
+          <h3 className="font-semibold text-slate-800 dark:text-slate-200">Daily Steps</h3>
+          <p className="text-xs text-slate-400 mt-0.5 dark:text-slate-500">Hover bars for details</p>
         </div>
-        <span className="rounded-lg bg-teal-50 px-2.5 py-1 text-xs font-semibold text-teal-600">
+        <span className="rounded-lg bg-teal-50 px-2.5 py-1 text-xs font-semibold text-teal-600 dark:bg-teal-900/40 dark:text-teal-400">
           Peak Sat · 10,234
         </span>
       </div>

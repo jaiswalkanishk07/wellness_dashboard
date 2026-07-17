@@ -15,12 +15,14 @@ export async function POST() {
 Based on Emily's data above, generate exactly 3 short, personalized coaching insights.
 Each one should reference a specific day or number from her data.
 
-Respond ONLY with a valid JSON array, no markdown, no explanation:
-[
-  { "message": "...", "based_on": "..." },
-  { "message": "...", "based_on": "..." },
-  { "message": "...", "based_on": "..." }
-]`;
+Respond ONLY with a valid JSON object containing an "insights" array, no markdown, no explanation:
+{
+  "insights": [
+    { "message": "...", "based_on": "..." },
+    { "message": "...", "based_on": "..." },
+    { "message": "...", "based_on": "..." }
+  ]
+}`;
 
     const chatCompletion = await groq.chat.completions.create({
       messages: [

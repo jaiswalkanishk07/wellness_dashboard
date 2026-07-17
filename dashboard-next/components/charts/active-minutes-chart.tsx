@@ -26,13 +26,13 @@ function CustomTooltip({ active, payload }: { active?: boolean; payload?: Toolti
 export function ActiveMinutesChart({ data }: { data: DailyEntry[] }) {
   const maxMins = Math.max(...data.map(d => d.active_minutes));
   return (
-    <div className="flex flex-col gap-4 rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
+    <div className="flex flex-col gap-4 rounded-2xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-700/60 dark:bg-slate-800/80">
       <div className="flex items-center justify-between">
         <div>
-          <h3 className="font-semibold text-slate-800">Active Minutes</h3>
-          <p className="text-xs text-slate-400 mt-0.5">Hover for daily total</p>
+          <h3 className="font-semibold text-slate-800 dark:text-slate-200">Active Minutes</h3>
+          <p className="text-xs text-slate-400 mt-0.5 dark:text-slate-500">Hover for daily total</p>
         </div>
-        <span className="rounded-lg bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-600">
+        <span className="rounded-lg bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-600 dark:bg-amber-900/40 dark:text-amber-400">
           Total 245 min
         </span>
       </div>

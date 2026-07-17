@@ -86,19 +86,19 @@ export function WellnessChat() {
   };
 
   return (
-    <div className="flex flex-col rounded-2xl border border-slate-100 bg-white shadow-sm overflow-hidden">
+    <div className="flex flex-col rounded-2xl border border-slate-100 bg-white shadow-sm overflow-hidden dark:border-slate-700/60 dark:bg-slate-800/80">
       {/* Header */}
-      <div className="flex items-center gap-3 border-b border-slate-100 px-5 py-4">
-        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-teal-400/20 to-indigo-400/20">
+      <div className="flex items-center gap-3 border-b border-slate-100 px-5 py-4 dark:border-slate-700/60">
+        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-teal-400/20 to-indigo-400/20 dark:from-teal-400/10 dark:to-indigo-400/10">
           <Sparkles className="h-4 w-4 text-teal-600" />
         </div>
         <div>
-          <p className="text-sm font-semibold text-slate-800">Wellness Coach</p>
-          <p className="text-xs text-slate-400">Ask anything about your week · powered by Gemini</p>
+          <p className="text-sm font-semibold text-slate-800 dark:text-slate-200">Wellness Coach</p>
+          <p className="text-xs text-slate-400 dark:text-slate-500">Ask anything about your week · powered by Groq</p>
         </div>
         {noKey && (
-          <span className="ml-auto rounded-full bg-amber-50 px-2.5 py-1 text-[10px] font-semibold text-amber-600">
-            Add GEMINI_API_KEY to .env.local
+          <span className="ml-auto rounded-full bg-amber-50 px-2.5 py-1 text-[10px] font-semibold text-amber-600 dark:bg-amber-900/40 dark:text-amber-400">
+            Add GROQ_API_KEY to .env.local
           </span>
         )}
       </div>
@@ -107,8 +107,8 @@ export function WellnessChat() {
       <div className="flex max-h-80 min-h-[200px] flex-col gap-3 overflow-y-auto p-5 scrollbar-thin">
         {messages.length === 0 && (
           <div className="flex flex-1 flex-col items-center justify-center gap-2 py-8 text-center">
-            <Bot className="h-8 w-8 text-slate-200" />
-            <p className="text-sm text-slate-400">Ask me anything about Emily's health week</p>
+            <Bot className="h-8 w-8 text-slate-200 dark:text-slate-600" />
+            <p className="text-sm text-slate-400 dark:text-slate-500">Ask me anything about Emily's health week</p>
           </div>
         )}
         <AnimatePresence initial={false}>
@@ -125,7 +125,7 @@ export function WellnessChat() {
                   'max-w-[80%] rounded-2xl px-4 py-3 text-sm leading-relaxed',
                   msg.role === 'user'
                     ? 'rounded-br-sm bg-gradient-to-br from-teal-500 to-teal-600 text-white'
-                    : 'rounded-bl-sm border border-slate-100 bg-slate-50 text-slate-700',
+                    : 'rounded-bl-sm border border-slate-100 bg-slate-50 text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300',
                 )}
               >
                 {msg.text || (msg.streaming && (
@@ -151,12 +151,12 @@ export function WellnessChat() {
 
       {/* Suggestions */}
       {messages.length === 0 && (
-        <div className="flex flex-wrap gap-2 border-t border-slate-50 px-5 py-3">
+        <div className="flex flex-wrap gap-2 border-t border-slate-50 px-5 py-3 dark:border-slate-700/60">
           {SUGGESTIONS.map(s => (
             <button
               key={s}
               onClick={() => send(s)}
-              className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-500 transition-all hover:border-teal-300 hover:bg-teal-50 hover:text-teal-600"
+              className="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-xs font-medium text-slate-500 transition-all hover:border-teal-300 hover:bg-teal-50 hover:text-teal-600 dark:border-slate-600 dark:bg-slate-700 dark:text-slate-400 dark:hover:border-teal-500 dark:hover:bg-teal-900/30 dark:hover:text-teal-400"
             >
               {s}
             </button>
@@ -165,7 +165,7 @@ export function WellnessChat() {
       )}
 
       {/* Input row */}
-      <div className="flex items-center gap-3 border-t border-slate-100 px-4 py-3">
+      <div className="flex items-center gap-3 border-t border-slate-100 px-4 py-3 dark:border-slate-700/60">
         <input
           ref={inputRef}
           value={input}
@@ -173,7 +173,7 @@ export function WellnessChat() {
           onKeyDown={e => e.key === 'Enter' && send(input)}
           placeholder="Ask your coach…"
           disabled={loading || noKey}
-          className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm text-slate-800 placeholder-slate-400 outline-none transition-all focus:border-teal-400 focus:bg-white focus:ring-2 focus:ring-teal-400/20 disabled:opacity-50"
+          className="flex-1 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm text-slate-800 placeholder-slate-400 outline-none transition-all focus:border-teal-400 focus:bg-white focus:ring-2 focus:ring-teal-400/20 disabled:opacity-50 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-200 dark:placeholder-slate-500 dark:focus:bg-slate-800"
         />
         <button
           onClick={() => send(input)}

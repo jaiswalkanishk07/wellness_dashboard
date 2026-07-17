@@ -25,19 +25,19 @@ export function BenchmarkBar({ label, actual, target, unit, color, delay = 0 }: 
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.45, delay }}
-      className="flex flex-col gap-3 rounded-2xl border border-slate-100 bg-white p-5 shadow-sm"
+      className="flex flex-col gap-3 rounded-2xl border border-slate-100 bg-white p-5 shadow-sm dark:border-slate-700/60 dark:bg-slate-800/80"
     >
       <div className="flex items-baseline justify-between">
-        <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">{label}</span>
-        <span className={`text-xs font-semibold ${met ? 'text-teal-600' : 'text-slate-400'}`}>
+        <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">{label}</span>
+        <span className={`text-xs font-semibold ${met ? 'text-teal-600' : 'text-slate-400 dark:text-slate-500'}`}>
           {met ? '✓ Goal met' : `${Math.round(pct)}% of goal`}
         </span>
       </div>
       <div className="flex items-baseline gap-2">
         <span className={`text-3xl font-bold ${c.text}`}>{actual.toLocaleString()}</span>
-        <span className="text-sm text-slate-400">/ {target.toLocaleString()} {unit}</span>
+        <span className="text-sm text-slate-400 dark:text-slate-500">/ {target.toLocaleString()} {unit}</span>
       </div>
-      <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100">
+      <div className="h-2 w-full overflow-hidden rounded-full bg-slate-100 dark:bg-slate-700">
         <motion.div
           initial={{ width: 0 }}
           animate={{ width: `${pct}%` }}

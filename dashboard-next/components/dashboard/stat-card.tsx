@@ -25,16 +25,16 @@ export function StatCard({ iconNode, label, value, sub, color, delay = 0 }: Stat
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.45, delay }}
-      className={`group flex flex-col gap-3 rounded-2xl border ${c.border} bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md`}
+      className={`group flex flex-col gap-3 rounded-2xl border ${c.border} bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md dark:border-slate-700/60 dark:bg-slate-800/80`}
     >
-      <div className={`flex h-9 w-9 items-center justify-center rounded-xl ${c.bg}`}>
+      <div className={`flex h-9 w-9 items-center justify-center rounded-xl ${c.bg} dark:bg-slate-700/50`}>
         {iconNode}
       </div>
       <div>
         <p className={`text-2xl font-bold ${c.value}`}>{value}</p>
-        <p className="text-xs text-slate-400 mt-0.5">{sub}</p>
+        <p className="text-xs text-slate-400 mt-0.5 dark:text-slate-500">{sub}</p>
       </div>
-      <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider">{label}</p>
+      <p className="text-xs font-semibold text-slate-400 uppercase tracking-wider dark:text-slate-500">{label}</p>
     </motion.div>
   );
 }

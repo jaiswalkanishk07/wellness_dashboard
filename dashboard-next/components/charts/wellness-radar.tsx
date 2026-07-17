@@ -35,15 +35,15 @@ export function WellnessRadar({ data }: { data: DailyEntry[] }) {
   const weeklyScore = Math.round(radarData.reduce((s, d) => s + d.score, 0) / radarData.length);
 
   return (
-    <div className="flex flex-col gap-4 rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
+    <div className="flex flex-col gap-4 rounded-2xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-700/60 dark:bg-slate-800/80">
       <div className="flex items-start justify-between">
         <div>
-          <h3 className="font-semibold text-slate-800">Wellness Fingerprint</h3>
-          <p className="mt-0.5 text-xs text-slate-400">Weekly average across 5 health dimensions</p>
+          <h3 className="font-semibold text-slate-800 dark:text-slate-200">Wellness Fingerprint</h3>
+          <p className="mt-0.5 text-xs text-slate-400 dark:text-slate-500">Weekly average across 5 health dimensions</p>
         </div>
         <div className="text-right">
-          <p className="text-2xl font-bold text-teal-600">{weeklyScore}</p>
-          <p className="text-xs text-slate-400">weekly score</p>
+          <p className="text-2xl font-bold text-teal-600 dark:text-teal-400">{weeklyScore}</p>
+          <p className="text-xs text-slate-400 dark:text-slate-500">weekly score</p>
         </div>
       </div>
 

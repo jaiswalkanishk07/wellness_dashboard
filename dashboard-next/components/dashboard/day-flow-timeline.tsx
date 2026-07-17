@@ -8,10 +8,10 @@ import { Footprints, BedDouble, Brain, Activity, Heart, X } from 'lucide-react';
 function MetricRow({ icon, label, score }: { icon: React.ReactNode; label: string; score: number }) {
   return (
     <div className="flex items-center gap-3">
-      <div className="flex w-28 items-center gap-1.5 text-xs font-medium text-slate-500">
+      <div className="flex w-28 items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
         {icon}{label}
       </div>
-      <div className="flex-1 h-1.5 rounded-full bg-slate-100 overflow-hidden">
+      <div className="flex-1 h-1.5 rounded-full bg-slate-100 dark:bg-slate-700 overflow-hidden">
         <motion.div
           initial={{ width: 0 }}
           animate={{ width: `${score}%` }}
@@ -19,7 +19,7 @@ function MetricRow({ icon, label, score }: { icon: React.ReactNode; label: strin
           className="h-full rounded-full bg-gradient-to-r from-teal-400 to-teal-600"
         />
       </div>
-      <span className="text-xs font-semibold text-slate-700 w-8 text-right">{Math.round(score)}</span>
+      <span className="text-xs font-semibold text-slate-700 dark:text-slate-300 w-8 text-right">{Math.round(score)}</span>
     </div>
   );
 }
@@ -30,13 +30,13 @@ export function DayFlowTimeline({ data }: { data: DailyEntry[] }) {
   const maxTotal = Math.max(...scores.map(s => s.total));
 
   return (
-    <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm">
+    <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-700/60 dark:bg-slate-800/80">
       <div className="mb-5 flex items-start justify-between">
         <div>
-          <h3 className="font-semibold text-slate-800">Wellness DNA</h3>
-          <p className="mt-0.5 text-xs text-slate-400">Daily composite score across all metrics · click a day to explore</p>
+          <h3 className="font-semibold text-slate-800 dark:text-slate-200">Wellness DNA</h3>
+          <p className="mt-0.5 text-xs text-slate-400 dark:text-slate-500">Daily composite score across all metrics · click a day to explore</p>
         </div>
-        <span className="rounded-lg bg-teal-50 px-2.5 py-1 text-xs font-semibold text-teal-600">
+        <span className="rounded-lg bg-teal-50 px-2.5 py-1 text-xs font-semibold text-teal-600 dark:bg-teal-900/40 dark:text-teal-400">
           Best: {scores.find(s => s.total === maxTotal)?.day} · {maxTotal}
         </span>
       </div>
@@ -66,7 +66,7 @@ export function DayFlowTimeline({ data }: { data: DailyEntry[] }) {
               >
                 {s.total}
               </motion.div>
-              <span className={`text-xs font-semibold ${isSelected ? 'text-slate-800' : 'text-slate-400'}`}>
+              <span className={`text-xs font-semibold ${isSelected ? 'text-slate-800 dark:text-slate-100' : 'text-slate-400 dark:text-slate-500'}`}>
                 {s.day.slice(0, 3)}
               </span>
             </button>
@@ -88,7 +88,7 @@ export function DayFlowTimeline({ data }: { data: DailyEntry[] }) {
             <div className="p-4">
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2">
-                  <span className="text-sm font-bold text-slate-800">{scores[selected].day}</span>
+                  <span className="text-sm font-bold text-slate-800 dark:text-slate-200">{scores[selected].day}</span>
                   <span
                     className="rounded-full px-2 py-0.5 text-xs font-semibold"
                     style={{ color: scoreColor(scores[selected].total), background: `${scoreColor(scores[selected].total)}20` }}
