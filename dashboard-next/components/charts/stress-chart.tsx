@@ -4,6 +4,7 @@ import {
   ResponsiveContainer, ReferenceLine, Dot,
 } from 'recharts';
 import type { DailyEntry } from '@/lib/data';
+import { SpotlightCard } from '@/components/ui/spotlight-card';
 
 interface TooltipPayload {
   value: number;
@@ -39,7 +40,7 @@ function StressDot(props: { cx?: number; cy?: number; payload?: DailyEntry }) {
 
 export function StressChart({ data }: { data: DailyEntry[] }) {
   return (
-    <div className="flex flex-col gap-4 rounded-2xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-700/60 dark:bg-slate-800/80">
+    <SpotlightCard className="h-full" innerClassName="flex flex-col gap-4 p-6">
       <div className="flex items-center justify-between">
         <div>
           <h3 className="font-semibold text-slate-800 dark:text-slate-200">Stress Levels</h3>
@@ -66,6 +67,6 @@ export function StressChart({ data }: { data: DailyEntry[] }) {
           />
         </LineChart>
       </ResponsiveContainer>
-    </div>
+    </SpotlightCard>
   );
 }

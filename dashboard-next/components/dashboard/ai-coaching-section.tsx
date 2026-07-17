@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, RefreshCw, AlertCircle } from 'lucide-react';
 import { emilyData } from '@/lib/data';
 import { CoachingCard } from './coaching-card';
+import { SpotlightCard } from '@/components/ui/spotlight-card';
 
 type Insight = { message: string; based_on: string };
 
@@ -74,13 +75,13 @@ export function AiCoachingSection() {
       {status === 'loading' && (
         <div className="space-y-3">
           {[0, 1, 2].map(i => (
-            <div key={i} className="flex flex-col gap-2.5 rounded-2xl border border-slate-100 bg-white p-5 shadow-sm dark:border-slate-700/60 dark:bg-slate-800/80">
+            <SpotlightCard key={i} innerClassName="flex flex-col gap-2.5 p-5">
               <div className="space-y-2">
                 <div className="h-3 w-3/4 animate-pulse rounded-full bg-slate-100 dark:bg-slate-700" style={{ animationDelay: `${i * 100}ms` }} />
                 <div className="h-3 w-1/2 animate-pulse rounded-full bg-slate-100 dark:bg-slate-700" style={{ animationDelay: `${i * 150}ms` }} />
               </div>
               <div className="h-2.5 w-1/3 animate-pulse rounded-full bg-slate-50 dark:bg-slate-700/50" />
-            </div>
+            </SpotlightCard>
           ))}
           <p className="mt-2 text-center text-xs text-slate-400 dark:text-slate-500">
             <Sparkles className="mr-1 inline h-3 w-3 text-teal-400" />

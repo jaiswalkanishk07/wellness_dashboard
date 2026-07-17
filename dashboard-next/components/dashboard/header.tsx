@@ -11,7 +11,7 @@ interface HeaderProps {
 
 export function DashboardHeader({ name, weekLabel, isDark, onToggle }: HeaderProps) {
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/90 backdrop-blur-xl dark:border-slate-700 dark:bg-slate-900/90">
+    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/60 backdrop-blur-xl dark:border-slate-700 dark:bg-slate-900/60">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
         <div className="flex items-center gap-3">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-500/15">

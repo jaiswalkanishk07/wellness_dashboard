@@ -3,6 +3,7 @@ import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Send, Sparkles, Bot } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { SpotlightCard } from '@/components/ui/spotlight-card';
 
 interface Message {
   role: 'user' | 'model';
@@ -86,7 +87,7 @@ export function WellnessChat() {
   };
 
   return (
-    <div className="flex flex-col rounded-2xl border border-slate-100 bg-white shadow-sm overflow-hidden dark:border-slate-700/60 dark:bg-slate-800/80">
+    <SpotlightCard innerClassName="flex flex-col overflow-hidden">
       {/* Header */}
       <div className="flex items-center gap-3 border-b border-slate-100 px-5 py-4 dark:border-slate-700/60">
         <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-teal-400/20 to-indigo-400/20 dark:from-teal-400/10 dark:to-indigo-400/10">
@@ -193,6 +194,6 @@ export function WellnessChat() {
         .scrollbar-thin::-webkit-scrollbar { width: 4px; }
         .scrollbar-thin::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 4px; }
       `}</style>
-    </div>
+    </SpotlightCard>
   );
 }

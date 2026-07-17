@@ -21,8 +21,11 @@ export default function DashboardPage() {
 
   return (
     <div className={isDark ? 'dark' : ''}>
-      <div className="min-h-screen bg-slate-50 pb-20 transition-colors duration-300 dark:bg-slate-950">
-        <DashboardHeader
+      <div className="relative min-h-screen bg-slate-50 pb-20 transition-colors duration-300 dark:bg-slate-950">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:24px_24px] opacity-60 dark:bg-[radial-gradient(#334155_1px,transparent_1px)]"></div>
+        
+        <div className="relative z-10">
+          <DashboardHeader
           name={user.name.split(' ')[0]}
           weekLabel="Jul 8 – 14, 2024"
           isDark={isDark}
@@ -89,6 +92,7 @@ export default function DashboardPage() {
           <footer className="border-t border-slate-100 pt-6 text-center text-xs text-slate-300 dark:border-slate-800 dark:text-slate-600">
             ZenStats · Powered by Groq AI · {benchmarks.source}
           </footer>
+        </div>
         </div>
       </div>
     </div>

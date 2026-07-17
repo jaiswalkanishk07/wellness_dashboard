@@ -4,6 +4,7 @@ import {
   ResponsiveContainer, Cell,
 } from 'recharts';
 import type { DailyEntry } from '@/lib/data';
+import { SpotlightCard } from '@/components/ui/spotlight-card';
 
 interface TooltipPayload {
   value: number;
@@ -26,7 +27,7 @@ function CustomTooltip({ active, payload }: { active?: boolean; payload?: Toolti
 export function ActiveMinutesChart({ data }: { data: DailyEntry[] }) {
   const maxMins = Math.max(...data.map(d => d.active_minutes));
   return (
-    <div className="flex flex-col gap-4 rounded-2xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-700/60 dark:bg-slate-800/80">
+    <SpotlightCard className="h-full" innerClassName="flex flex-col gap-4 p-6">
       <div className="flex items-center justify-between">
         <div>
           <h3 className="font-semibold text-slate-800 dark:text-slate-200">Active Minutes</h3>
@@ -49,6 +50,6 @@ export function ActiveMinutesChart({ data }: { data: DailyEntry[] }) {
           </Bar>
         </BarChart>
       </ResponsiveContainer>
-    </div>
+    </SpotlightCard>
   );
 }

@@ -1,5 +1,6 @@
 'use client';
 import { motion } from 'framer-motion';
+import { SpotlightCard } from '@/components/ui/spotlight-card';
 
 interface BenchmarkBarProps {
   label: string;
@@ -25,8 +26,9 @@ export function BenchmarkBar({ label, actual, target, unit, color, delay = 0 }: 
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.45, delay }}
-      className="flex flex-col gap-3 rounded-2xl border border-slate-100 bg-white p-5 shadow-sm dark:border-slate-700/60 dark:bg-slate-800/80"
+      className="h-full"
     >
+      <SpotlightCard className="h-full" innerClassName="flex flex-col gap-3 p-5">
       <div className="flex items-baseline justify-between">
         <span className="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">{label}</span>
         <span className={`text-xs font-semibold ${met ? 'text-teal-600' : 'text-slate-400 dark:text-slate-500'}`}>
@@ -45,6 +47,7 @@ export function BenchmarkBar({ label, actual, target, unit, color, delay = 0 }: 
           className={`h-full rounded-full ${c.bar}`}
         />
       </div>
+      </SpotlightCard>
     </motion.div>
   );
 }

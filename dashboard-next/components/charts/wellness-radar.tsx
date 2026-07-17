@@ -5,6 +5,7 @@ import {
 } from 'recharts';
 import type { DailyEntry } from '@/lib/data';
 import { computeDayScore } from '@/lib/wellness-score';
+import { SpotlightCard } from '@/components/ui/spotlight-card';
 
 function CustomTooltip({ active, payload }: { active?: boolean; payload?: { payload: { metric: string; score: number } }[] }) {
   if (!active || !payload?.length) return null;
@@ -35,7 +36,7 @@ export function WellnessRadar({ data }: { data: DailyEntry[] }) {
   const weeklyScore = Math.round(radarData.reduce((s, d) => s + d.score, 0) / radarData.length);
 
   return (
-    <div className="flex flex-col gap-4 rounded-2xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-700/60 dark:bg-slate-800/80">
+    <SpotlightCard className="h-full" innerClassName="flex flex-col gap-4 p-6">
       <div className="flex items-start justify-between">
         <div>
           <h3 className="font-semibold text-slate-800 dark:text-slate-200">Wellness Fingerprint</h3>
@@ -72,6 +73,6 @@ export function WellnessRadar({ data }: { data: DailyEntry[] }) {
           />
         </RadarChart>
       </ResponsiveContainer>
-    </div>
+    </SpotlightCard>
   );
 }

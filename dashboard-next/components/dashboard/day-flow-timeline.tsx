@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import type { DailyEntry } from '@/lib/data';
 import { computeDayScore, scoreColor, scoreBg, scoreLabel } from '@/lib/wellness-score';
 import { Footprints, BedDouble, Brain, Activity, Heart, X } from 'lucide-react';
+import { SpotlightCard } from '@/components/ui/spotlight-card';
 
 function MetricRow({ icon, label, score }: { icon: React.ReactNode; label: string; score: number }) {
   return (
@@ -30,7 +31,7 @@ export function DayFlowTimeline({ data }: { data: DailyEntry[] }) {
   const maxTotal = Math.max(...scores.map(s => s.total));
 
   return (
-    <div className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-700/60 dark:bg-slate-800/80">
+    <SpotlightCard innerClassName="p-6">
       <div className="mb-5 flex items-start justify-between">
         <div>
           <h3 className="font-semibold text-slate-800 dark:text-slate-200">Wellness DNA</h3>
@@ -111,6 +112,6 @@ export function DayFlowTimeline({ data }: { data: DailyEntry[] }) {
           </motion.div>
         )}
       </AnimatePresence>
-    </div>
+    </SpotlightCard>
   );
 }
